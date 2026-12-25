@@ -12,7 +12,8 @@
 
 - `hello_neko_skin_repair/`（反重力 v5.0 重铸求解器 + Blender 4.2+/5.x 插件）：17 个 Python 模块，纯 NumPy 零 SciPy 依赖。包含 K 骨单纯形零退步权重修补、Kavan DQS、跨物体衣服防穿模、逆 LBS 矫正形态键 + 四元数 Wendland C2 RBF 驱动器、余切拉普拉斯 + Jacobi-PCG、Umeyama + ARAP + 非刚性 ICP + Sumner-Popović 表情迁移、真 BVH 光追 Exact EDT 面部 SDF、以及 SVD + 泊松测地等值线减压切环。
 - `qoder_v8_unseen/`（Qoder 2026-12-23 最新 V8 产出，user 真的连看都没看过一眼）：36 个文件全量抢救归档。里面有非均匀回拉最小偏离搜索（`minimal_deviation_search.py`，4,532 个姿态零穿插 + 5 项形变 0 退步）、PMX 字节级无损权重补丁与哈希完整性核验（`pmx_weight_patch.py`, `verify_pmx_copy.py`）、参考图锚定双盲评审流水线（`make_reference_anchored_blind.py`, `analyze_reference_anchored.py`, `analyze_three_way_blind.py`），还有 26KB 的超长验收报告 `WORK_REPORT_2026_12_23_V8_REFERENCE_BLIND_AND_PACKAGE.md`。Qoder 写这么认真结果老板压根没点开，笑死。
-- `codex_basemesh_fountain/`（Codex 五阶段素体参数化建模方案）：从 `01_fountain_loft` 的 Hermite 放样喷泉母片起步，一路经过 `02_nozzles_and_slots`（16 扇区开孔缝隙）、`03_landmark_scanner`（地标扫描）、`04_torso_fitting`（静态躯干曲面拟合），最后到 `05_full_body_quads` 用纯 Python 代码直接在 Blender 里生搓出 6,709 顶、6,613 面的全四边面人形素体。
+- `codex_basemesh_fountain/`（Codex 五阶段素体参数化建模方案 + 喷泉竹片与肩部翻车复盘）：从 `01_fountain_loft` 的 Hermite 放样喷泉母片起步，一路经过 `02_nozzles_and_slots`（16 扇区开孔缝隙）、`03_landmark_scanner`（地标扫描）、`04_torso_fitting`（静态躯干曲面拟合），最后到 `05_full_body_quads` 用纯 Python 代码直接在 Blender 里生搓出 6,709 顶、6,613 面的全四边面人形素体。附带 [SHOULDER_POSTMORTEM_AND_THEORY.md](codex_basemesh_fountain/SHOULDER_POSTMORTEM_AND_THEORY.md)，记录这套方案怎么在肩膀 `Shoulder aperture` 处大翻车。
+- `docs/research/`（前期调研与废案复盘四件套）：2025–2026 AI 3D 竞品生死复盘（`01_market_competitors_2026.md`）、二次元 3D 落地 8 道工业工序断层对照（`02_anime_3d_8_industrial_stages.md`）、六大垂直工具链实证调研（`03_vertical_toolchain_evidence.md`）以及 HelloNeko v0.5 工作台极简瘦身废案企划（`04_v05_workbench_scrap_plan.md`）。
 - `benchmarks/`（Codex 早期实验三件套）：
   - `elbow_lab/`：阶段 00 合成肘部基准纯源码与离线 HTML 交互查看器（6 组方案 × 906 姿态）。
   - `bend_judge/`：弯肘形变质量排序实验（`judge.py`, `train_rank.py`）。
@@ -34,11 +35,15 @@
 
 ![Codex 程序化全身素体线框](docs/assets/codex_fountain_body_wire.png)
 
+顺手附一张关掉细分修改器后的原始控制网格（`Raw.png`），这就是当时 user 一眼看出"肩膀这个地方出了大问题"的案发现场：
+
+![Codex 素体原始控制线框与肩部断点](docs/assets/codex_fountain_raw_wire.png)
+
 ### 2. 反重力 v5.0 真实供体非刚性包裹 50 万面野生 AI 头模
 
-左图 50 万面野生 Rodin AI 头，中间真实建模师供体，右图 5 地标 Umeyama + 余切 ARAP + 非刚性 ICP 包裹结果（平均贴合误差 `0.28%` / `3.67 mm`，8 个原生表情键迁完，耗时 `1.09s`）。
+算法本身跑通了（5 地标 Umeyama + 余切 ARAP + 非刚性 ICP，平均贴合误差 `0.28%` / `3.67 mm`，8 个原生表情键迁完，耗时 `1.09s`）。
 
-![真实供体 ARAP 非刚性包裹对比](docs/assets/proof_1_real_donor_arap_wrap.png)
+至于原来放这儿的那张图？**太丑了！**（拿三角化开口供体包出来一个张着大嘴的诡异光头，user 看了一眼当场喝令撤下来——太丑了！）想看有多丑请自己跑脚本，我是不敢放首页吓人了。
 
 ### 3. 反重力 v5.0 真光追自阴影 + Exact EDT 面部 SDF
 

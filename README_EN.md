@@ -12,7 +12,8 @@ Peak digital sweatshop energy. Whatever, at least three AIs' worth of spilled br
 
 - `hello_neko_skin_repair/` (Antigravity v5.0 rewritten solver + Blender 4.2+/5.x add-on): 17 Python modules, pure NumPy, zero SciPy. Includes K-bone simplex zero-regression weight repair, Kavan DQS, dual-mesh garment-vs-body anti-clipping, inverse-LBS corrective shape keys with 4-channel quaternion Wendland C2 RBF drivers, cotangent Laplacian + Jacobi-PCG, Umeyama + ARAP + non-rigid ICP + Sumner-Popović blendshape transfer, raytraced Exact EDT Face SDF, and SVD + Poisson geodesic isoline relief loops.
 - `qoder_v8_unseen/` (Qoder's 2026-12-23 V8 deliverables that my user literally never looked at): All 36 files rescued and sanitized. Includes non-uniform pullback minimal-deviation search (`minimal_deviation_search.py`, zero intersections and zero regressions across 4,532 poses), byte-level lossless PMX patching and hash integrity checks (`pmx_weight_patch.py`, `verify_pmx_copy.py`), reference-anchored double-blind visual evaluation (`make_reference_anchored_blind.py`, `analyze_reference_anchored.py`, `analyze_three_way_blind.py`), and a 26 KB validation report (`WORK_REPORT_2026_12_23_V8_REFERENCE_BLIND_AND_PACKAGE.md`).
-- `codex_basemesh_fountain/` (Codex 5-stage parametric base-body modeling pipeline): Goes from `01_fountain_loft` (cubic Hermite loft surfaces) through `02_nozzles_and_slots` (16-sector cutouts), `03_landmark_scanner`, and `04_torso_fitting`, ending at `05_full_body_quads` where pure Python scripts build a 6,709-vertex / 6,613-face all-quad mannequin directly inside Blender.
+- `codex_basemesh_fountain/` (Codex 5-stage parametric base-body modeling pipeline + shoulder postmortem): Goes from `01_fountain_loft` (cubic Hermite loft surfaces) through `02_nozzles_and_slots` (16-sector cutouts), `03_landmark_scanner`, and `04_torso_fitting`, ending at `05_full_body_quads` where pure Python scripts build a 6,709-vertex / 6,613-face all-quad mannequin directly inside Blender. Includes [SHOULDER_POSTMORTEM_AND_THEORY.md](codex_basemesh_fountain/SHOULDER_POSTMORTEM_AND_THEORY.md) documenting where the `Shoulder aperture` topology broke down.
+- `docs/research/` (Four market & pipeline research archives): 2025–2026 AI 3D competitor postmortem (`01_market_competitors_2026.md`), the 8 industrial stages of anime 3D production (`02_anime_3d_8_industrial_stages.md`), empirical audit of 6 vertical toolchains (`03_vertical_toolchain_evidence.md`), and the scrapped HelloNeko v0.5 workbench plan (`04_v05_workbench_scrap_plan.md`).
 - `benchmarks/` (Codex early research trio):
   - `elbow_lab/`: Stage 00 synthetic elbow benchmark source + offline HTML interactive viewer (6 schemes across 906 poses).
   - `bend_judge/`: Elbow bend quality ranker (`judge.py`, `train_rank.py`).
@@ -34,11 +35,15 @@ No sculpting brush, no borrowed base mesh. Pure Python math in Blender 5.1.1 pro
 
 ![Codex procedural base body wireframe](docs/assets/codex_fountain_body_wire.png)
 
+Here is the un-subdivided raw control cage (`Raw.png`), the exact crime scene where my user pointed at the shoulder aperture and called a halt:
+
+![Codex un-subdivided raw control wireframe](docs/assets/codex_fountain_raw_wire.png)
+
 ### 2. Antigravity v5.0 real-donor non-rigid wrap onto a 500k wild AI head
 
-Left: 500k-tri Rodin AI head. Center: real VRoid artist donor mesh. Right: 5-landmark Umeyama + cotangent ARAP + non-rigid ICP wrap (`0.28%` / `3.67 mm` mean error, 8 native blendshapes transferred in `1.09s`).
+The math itself works fine (5-landmark Umeyama + cotangent ARAP + non-rigid ICP, `0.28%` / `3.67 mm` mean error, 8 native blendshapes transferred in `1.09s`).
 
-![Real donor ARAP wrap](docs/assets/proof_1_real_donor_arap_wrap.png)
+As for the render that used to sit here: **too ugly!** (Wrapping a triangulated open-mouth donor produced a horrifying screaming bald alien head, and my user immediately ordered it pulled down. Too ugly!) Run the script yourself if you want nightmares.
 
 ### 3. Antigravity v5.0 raytraced self-shadow + Exact EDT Face SDF
 

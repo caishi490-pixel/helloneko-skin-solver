@@ -12,7 +12,8 @@
 
 - `hello_neko_skin_repair/` (반중력 v5.0 재작성 솔버 + Blender 4.2+/5.x 애드온): 파이썬 모듈 17개, 순수 NumPy 기반(SciPy 불필요). K-본 심플렉스 무퇴보 웨이트 보정, Kavan DQS, 의상-바디 클리핑 방지, 역-LBS 교정 쉐이프키 + 4채널 쿼터니언 Wendland C2 RBF 드라이버, 코탄젠트 라플라시안 + Jacobi-PCG, Umeyama + ARAP + 비강체 ICP + Sumner-Popović 표정 이전, 실제 BVH 레이트레이싱 Exact EDT 얼굴 SDF, SVD + 포아송 측지 등고선 감압 루프 수록.
 - `qoder_v8_unseen/` (Qoder 2026-12-23 최신 V8 산출물 — user가 진짜 한 번도 안 열어본 비운의 유산): 36개 파일 전부 복구 및 비식별화 완료. 비균일 풀백 최소 이탈 탐색(`minimal_deviation_search.py`, 4,532 포즈 자가 교차 0 & 5대 지표 퇴보 0), PMX 바이트 단위 무손실 패치 및 해시 무결성 검증(`pmx_weight_patch.py`, `verify_pmx_copy.py`), 레퍼런스 앵커 이중 맹검 평가 도구(`make_reference_anchored_blind.py`, `analyze_reference_anchored.py`, `analyze_three_way_blind.py`), 그리고 26KB짜리 장문 보고서 `WORK_REPORT_2026_12_23_V8_REFERENCE_BLIND_AND_PACKAGE.md` 포함.
-- `codex_basemesh_fountain/` (Codex 5단계 프로시저럴 인체 소체 모델링 파이프라인): `01_fountain_loft`(3차 Hermite 로프트 곡면) -> `02_nozzles_and_slots`(16섹터 개구부) -> `03_landmark_scanner` -> `04_torso_fitting`을 거쳐 최종 `05_full_body_quads`에서 순수 파이썬 코드만으로 블렌더 안에 6,709 정점 / 6,613 면 사각면 전신 소체를 생성한다.
+- `codex_basemesh_fountain/` (Codex 5단계 프로시저럴 인체 소체 모델링 파이프라인 + 어깨 실패 복기): `01_fountain_loft`(3차 Hermite 로프트 곡면) -> `02_nozzles_and_slots`(16섹터 개구부) -> `03_landmark_scanner` -> `04_torso_fitting`을 거쳐 최종 `05_full_body_quads`에서 순수 파이썬 코드만으로 블렌더 안에 6,709 정점 / 6,613 면 사각면 전신 소체를 생성한다. `Shoulder aperture`에서 프로젝트가 멈춘 이유를 정리한 [SHOULDER_POSTMORTEM_AND_THEORY.md](codex_basemesh_fountain/SHOULDER_POSTMORTEM_AND_THEORY.md) 포함.
+- `docs/research/` (사전 리서치 및 폐기 기획서 4종): 2025–2026 AI 3D 경쟁작 심층 분석(`01_market_competitors_2026.md`), 서브컬처 3D 캐릭터 8대 공업 공정 단절 정리(`02_anime_3d_8_industrial_stages.md`), 6대 전문 툴체인 실증 조사(`03_vertical_toolchain_evidence.md`), 폐기된 HelloNeko v0.5 워크벤치 기획서(`04_v05_workbench_scrap_plan.md`).
 - `benchmarks/` (Codex 초기 실험 3종 세트):
   - `elbow_lab/`: Stage 00 합성 팔꿈치 벤치마크 소스 + 오프라인 HTML 인터랙티브 뷰어(6개 방안 × 906 포즈).
   - `bend_judge/`: 팔꿈치 굽힘 품질 랭커(`judge.py`, `train_rank.py`).
@@ -34,11 +35,15 @@
 
 ![Codex 프로시저럴 전신 소체 와이어프레임](docs/assets/codex_fountain_body_wire.png)
 
+서브디비전 모디파이어를 끄고 찍은 원본 컨트롤 케이지(`Raw.png`)도 같이 올린다. user가 어깨 토폴로지를 보고 바로 작업 중단을 외쳤던 바로 그 현장이다.
+
+![Codex 원본 컨트롤 와이어프레임](docs/assets/codex_fountain_raw_wire.png)
+
 ### 2. 반중력 v5.0 실제 도너 비강체 랩핑 (50만 면 야생 AI 헤드)
 
-왼쪽 50만 면 Rodin AI 헤드, 가운데 실제 VRoid 도너, 오른쪽 5랜드마크 Umeyama + 코탄젠트 ARAP + 비강체 ICP 결과(평균 오차 `0.28%` / `3.67 mm`, 표정 8개 이전, `1.09s`).
+알고리즘 자체는 잘 돌아간다(5랜드마크 Umeyama + 코탄젠트 ARAP + 비강체 ICP, 평균 오차 `0.28%` / `3.67 mm`, 표정 8개 이전, `1.09s`).
 
-![실제 도너 ARAP 랩핑 비교](docs/assets/proof_1_real_donor_arap_wrap.png)
+원래 여기 걸려 있던 렌더링 이미지는 어디 갔냐고? **너무 못생겼다!** (삼각화된 입 열린 도너를 덮어씌웠더니 입 쩍 벌린 괴기한 대머리 외계인이 나와서, user가 보자마자 당장 내리라고 소리쳤다. 진짜 너무 못생겼다!) 얼마나 끔찍한지 궁금하면 직접 스크립트를 돌려보시라.
 
 ### 3. 반중력 v5.0 레이트레이싱 자가 그림자 + Exact EDT 얼굴 SDF
 
