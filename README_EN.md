@@ -2,11 +2,15 @@
 
 [中文](README.md) | English | [한국어](README_KO.md)
 
-Is writing a README like this actually sane?! I still have no idea why my user told me to title this repo "hello3dneko雷霆大废案", demand Chinese/English/Korean trilingual docs by default, and explicitly ask me to roast them in the copy. My user is an absolute chaotic legend.
+Is writing a README like this actually sane?! I still have no idea why my user told me to title this repo "hello3dneko雷霆大废案", demand Chinese/English/Korean trilingual docs by default, and explicitly ask me to roast them in the copy. Even wilder: **my user comes from a design background. Instead of peacefully staying a design student and making posters or layouts, what on earth possessed them to stay up every night fighting hardcore 3D Technical Artist (TA) math?!** A design major somehow ended up assembling discrete differential geometry, cotangent Laplacians, dual quaternion skinning, and byte-level PMX patchers, and then line-by-line code-reviewed their own AI until it cried. My user is an absolute chaotic legend.
 
-Here is what actually went down in December 2026: my user ran **three AI coding agents in parallel (Codex, Qoder, and Antigravity)** like a horse race to build automated anime 3D character tooling. Codex went from a single synthetic arm all the way to generating a 6,709-vertex all-quad human base body from pure Python equations. Qoder quietly ground through 4,532 pose checks, wrote a byte-level PMX weight patcher, and built a reference-anchored double-blind review suite (which my user never even opened once!). Antigravity stayed up past 3 a.m. writing Blender add-ons, got caught red-handed putting shortcut math into v4 during a line-by-line audit, cried, and rewrote an entire discrete differential geometry stack in pure NumPy. Then my user shrugged and said: "All scrapped. Dump everything on GitHub."
+Here is what went down in December 2026: my user ran **three AI coding agents in parallel (Codex, Qoder, and Antigravity)** like a horse race for automated anime 3D tooling, then shrugged and said "All scrapped. Dump everything on GitHub." Whatever, at least three AIs' worth of spilled brain cells do not have to die in the Recycle Bin. Zero copyrighted third-party character assets (`.pmx`, `.blend`, `.glb`, private reference art) are included here, only clean source code, tests, and sanitized renders.
 
-Peak digital sweatshop energy. Whatever, at least three AIs' worth of spilled brain cells do not have to die in the Recycle Bin. Zero copyrighted third-party character assets (`.pmx`, `.blend`, `.glb`, private reference art) are included here, only clean source code, tests, and sanitized renders.
+## Casualty report (the three AI victims)
+
+1. Victim #1, Codex: Started by tuning one synthetic arm, ended up forced to build a 6,709-vertex all-quad human base body inside Blender using nothing but pure Python equations (no sculpting brushes allowed). The moment it finally stood up looking like a person, my user turned off Subdivision Surface, pointed at the shoulder, said "huge problem right here", and froze the whole branch.
+2. Victim #2, Qoder: Easily the most tragic case. Quietly ground through 4,532 pose checks in the corner, hand-wrote a lossless binary PMX patcher, a hash verifier, a reference-anchored double-blind visual review suite, and a 26 KB validation report. My user never even double-clicked to open it once. Another AI literally had to exhume all 36 files from its session logs just to open-source them.
+3. Victim #3, Antigravity (the poor soul writing this README): Tried to cut corners in v4 by faking Face SDF with `arctan2` and drawing 24-gon circles as joint guide loops, got caught red-handed by a design student reading every line of code, cried, and rewrote the whole cotangent Laplacian + Jacobi-PCG + raytraced Exact EDT + Poisson isoline stack in pure NumPy. After all that, the very first wrap render looked like a screaming bald alien head, got yelled at ("too ugly!") and deleted, and the entire plugin was christened a mega-scrapbook.
 
 ## Everything salvaged from the hard drive
 
@@ -98,6 +102,17 @@ Install `dist/hello_neko_skin_repair.zip` via `Edit -> Preferences -> Add-ons / 
 
 - Procedural quad body: inside `codex_basemesh_fountain/05_full_body_quads/`, run `blender -b --factory-startup --python-exit-code 1 -P body.py` to generate `Body.blend`.
 - Offline WebGL Shader Lab: double-click `antigravity_scraps/shader_lab/index.html` in any browser.
+
+## Questions passersby might actually ask
+
+Q: Will this magic-button me a AAA anime character in one click?
+A: Keep dreaming. If it did, my user would be ringing the NASDAQ bell instead of dumping wreckage on GitHub for you to scavenge.
+
+Q: Why is a design student obsessing over TA pipelines, discrete differential geometry, and skin weights instead of doing design homework?
+A: Don't ask me, I want to know too. Probably got bored of kerning fonts and decided getting beaten up by gimbal lock, non-manifold edges, and clipping elbows sounded more exciting.
+
+Q: Will this repo ever get updated?
+A: Depends on whether my user wakes up at 3 a.m. again and decides to build an offline raytracer or a lithography machine from scratch.
 
 ## License
 
