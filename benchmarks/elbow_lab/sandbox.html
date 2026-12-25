@@ -1,0 +1,11 @@
+<section id="sandbox" class="sheet">
+<div class="row"><div><h2>让 CPU 现场试一次</h2><p>从平滑扩散方案出发，改变肘内侧的辅助骨权重。搜索目标是弯曲平面内的间隙至少 1 mm，锚点偏移最多 4 mm。</p></div><button id="run">开始试算</button></div>
+<div class="trialcols">
+<div><div class="param"><label for="trialAngle">目标角度</label><input id="trialAngle" type="range" value="149" min="130" max="150"><output id="av">149°</output></div>
+<div class="param"><label for="size">截面半径</label><input id="size" type="range" value="100" min="85" max="115"><output id="sv">100%</output></div>
+<div class="tryopts"><button data-case="149,100">原尺寸 149°</button><button data-case="147,115">加粗 147°</button><button data-case="150,100">极限 150°</button></div>
+<div class="trialstatus"><strong id="trialTitle">等待试算</strong><p id="trialText"></p></div></div>
+<div><div class="legend" id="trialKey"></div><canvas id="trialplot" aria-label="弯曲平面内的间隙曲线"></canvas><div class="smallnote">沿角平分线的垂直方向每隔 1 mm 测一次间隙。横纵轴单位均为 mm。负值表示轮廓重叠。</div></div>
+</div>
+<p class="smallnote">单次使用本机 CPU 评估 1,152 个候选。这里只测弯曲平面内两条相对的轮廓，锚点也只测内侧。试算不改上面的 C 组或导出的权重，完整验收仍需检查三维网格。</p>
+</section>

@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+
+id = "hello_neko_skin_repair"
+version = "5.0.0"
+name = "HelloNeko Studio v5 (hello3dneko雷霆大废案)"
+tagline = "Zero-regression K-bone simplex & DQS anti-clipping, corrective RBF shape keys, cotangent ARAP wrap, raytraced EDT Face SDF, and Poisson isoline relief loops"
+maintainer = "GuanXianCas"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+tags = ["Rigging", "Animation", "Mesh", "Material"]

@@ -1,0 +1,53 @@
+{
+  "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+  "cases": 1205,
+  "flex_step": 0.5,
+  "twists": [
+    -45,
+    -22.5,
+    0,
+    22.5,
+    45
+  ],
+  "collision_pairs_total": 0,
+  "collision_cases": [],
+  "worst_regression": {
+    "area": {
+      "value": 0.0,
+      "flex": null,
+      "twist": null
+    },
+    "compression": {
+      "value": 0.0,
+      "flex": null,
+      "twist": null
+    },
+    "stretch": {
+      "value": 0.0,
+      "flex": null,
+      "twist": null
+    },
+    "angle": {
+      "value": 0.0,
+      "flex": null,
+      "twist": null
+    },
+    "marked": {
+      "value": 0.0,
+      "flex": null,
+      "twist": null
+    }
+  },
+  "regression_counts": {
+    "area": 0,
+    "compression": 0,
+    "stretch": 0,
+    "angle": 0,
+    "marked": 0
+  },
+  "regression_thresholds": {
+    "angle": 0.005,
+    "other": 1e-06
+  },
+  "scope": "Dense numeric local-elbow screen; intermediate poses are held out from the 63-pose training set."
+}

@@ -1,0 +1,382 @@
+﻿{
+  "source": "Local Danica left-elbow experiments; no PMX/Blend writeback.",
+  "candidates": [
+    {
+      "label": "collision_only",
+      "directory": "<LOCAL_WORK_DIR>\\results",
+      "candidate_sha256": "f35430557b521346d48a3eb97035ff5744af7cfebb7dda981435a791333dda74",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 7,
+      "training_baseline_pairs": 123,
+      "training_candidate_pairs": 0,
+      "training_quality": null,
+      "training_structural_cases": null,
+      "screening_totals": {
+        "-45": {
+          "baseline_pairs": 803,
+          "candidate_pairs": 0
+        },
+        "0": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        },
+        "45": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        }
+      },
+      "screening_worst_regression": null,
+      "screening_regression_counts": null,
+      "outside_region_changed_values": 0,
+      "blender_21": {
+        "cases": 21,
+        "total_full_pairs": 0,
+        "max_numeric_error": 6.177181108369913e-06,
+        "source_hash_unchanged": true
+      }
+    },
+    {
+      "label": "quality_v1",
+      "directory": "<LOCAL_WORK_DIR>\\results_quality",
+      "candidate_sha256": "27ddc86eefba81129473b736ff00c97e1da77b2b9760461da56508da70789a09",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 7,
+      "training_baseline_pairs": 123,
+      "training_candidate_pairs": 0,
+      "training_quality": {
+        "area": 0.0,
+        "compression": 0.0,
+        "stretch": 0.0,
+        "angle": 0.0,
+        "marked": 0.0
+      },
+      "training_structural_cases": null,
+      "screening_totals": {
+        "-45": {
+          "baseline_pairs": 803,
+          "candidate_pairs": 0
+        },
+        "0": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        },
+        "45": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        }
+      },
+      "screening_worst_regression": {
+        "area": 0.0,
+        "compression": 0.04592170153714348,
+        "stretch": 0.0,
+        "angle": 0.0,
+        "marked": 4.0
+      },
+      "screening_regression_counts": {
+        "area": 0,
+        "compression": 19,
+        "stretch": 0,
+        "angle": 0,
+        "marked": 41
+      },
+      "outside_region_changed_values": 0,
+      "dense_1205": {
+        "cases": 1205,
+        "collision_pairs_total": 0,
+        "regression_counts": {
+          "area": 0,
+          "compression": 67,
+          "stretch": 0,
+          "angle": 0,
+          "marked": 137
+        },
+        "worst_regression": {
+          "area": {
+            "value": 0.0,
+            "flex": null,
+            "twist": null
+          },
+          "compression": {
+            "value": 0.04705310183418954,
+            "flex": 10.5,
+            "twist": -45.0
+          },
+          "stretch": {
+            "value": 0.0,
+            "flex": null,
+            "twist": null
+          },
+          "angle": {
+            "value": 0.0,
+            "flex": null,
+            "twist": null
+          },
+          "marked": {
+            "value": 4.0,
+            "flex": 104.5,
+            "twist": -45.0
+          }
+        }
+      },
+      "blender_21": {
+        "cases": 21,
+        "total_full_pairs": 0,
+        "max_numeric_error": 6.177181108369913e-06,
+        "source_hash_unchanged": true
+      },
+      "blender_10_guards": {
+        "cases": 10,
+        "total_full_pairs": 0,
+        "max_numeric_error": 8.503568716737483e-06,
+        "source_hash_unchanged": true
+      },
+      "blender_363": {
+        "cases": 363,
+        "total_full_pairs": 0,
+        "max_numeric_error": 8.503568716737483e-06,
+        "source_hash_unchanged": true
+      }
+    },
+    {
+      "label": "quality_guards_v2",
+      "directory": "<LOCAL_WORK_DIR>\\results_quality_guards",
+      "candidate_sha256": "bcda6f9b1c88fa025b8568892312d7d20fcb55c8a387b6cfafd397b132ff2dab",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 19,
+      "training_baseline_pairs": 294,
+      "training_candidate_pairs": 0,
+      "training_quality": {
+        "area": 0.0,
+        "compression": 0.04289654109904306,
+        "stretch": 0.0,
+        "angle": 2.6443903803852464,
+        "marked": 0.0
+      },
+      "training_structural_cases": null,
+      "screening_totals": {
+        "-45": {
+          "baseline_pairs": 803,
+          "candidate_pairs": 0
+        },
+        "0": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        },
+        "45": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        }
+      },
+      "screening_worst_regression": {
+        "area": 0.017124049727857527,
+        "compression": 0.06309838052213579,
+        "stretch": 0.0,
+        "angle": 10.735425150124193,
+        "marked": 0.0
+      },
+      "screening_regression_counts": {
+        "area": 18,
+        "compression": 54,
+        "stretch": 0,
+        "angle": 165,
+        "marked": 0
+      },
+      "outside_region_changed_values": 0,
+      "dense_1205": {
+        "cases": 1205,
+        "collision_pairs_total": 0,
+        "regression_counts": {
+          "area": 60,
+          "compression": 168,
+          "stretch": 0,
+          "angle": 557,
+          "marked": 0
+        },
+        "worst_regression": {
+          "area": {
+            "value": 0.017325067482806933,
+            "flex": 13.5,
+            "twist": 45.0
+          },
+          "compression": {
+            "value": 0.06402916341736187,
+            "flex": 14.5,
+            "twist": 45.0
+          },
+          "stretch": {
+            "value": 0.0,
+            "flex": null,
+            "twist": null
+          },
+          "angle": {
+            "value": 10.735425150124193,
+            "flex": 36.0,
+            "twist": 45.0
+          },
+          "marked": {
+            "value": 0.0,
+            "flex": null,
+            "twist": null
+          }
+        }
+      },
+      "blender_21": {
+        "cases": 21,
+        "total_full_pairs": 0,
+        "max_numeric_error": 6.177181108369913e-06,
+        "source_hash_unchanged": true
+      }
+    },
+    {
+      "label": "structural_v3",
+      "directory": "<LOCAL_WORK_DIR>\\results_quality_structural",
+      "candidate_sha256": "95ab6bb7bc7ee47871721f479a4288801cebdc34f22a6bb8d7109dc0a148105d",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 63,
+      "training_baseline_pairs": 410,
+      "training_candidate_pairs": 0,
+      "training_quality": {
+        "area": 0.0,
+        "compression": 0.0826959713269646,
+        "stretch": 0.0,
+        "angle": 0.0,
+        "marked": 42.0
+      },
+      "training_structural_cases": 3,
+      "screening_totals": {
+        "-45": {
+          "baseline_pairs": 803,
+          "candidate_pairs": 0
+        },
+        "0": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        },
+        "45": {
+          "baseline_pairs": 801,
+          "candidate_pairs": 0
+        }
+      },
+      "screening_worst_regression": {
+        "area": 0.0,
+        "compression": 0.033166898278028656,
+        "stretch": 0.0,
+        "angle": 0.15275662566238957,
+        "marked": 5.0
+      },
+      "screening_regression_counts": {
+        "area": 0,
+        "compression": 12,
+        "stretch": 0,
+        "angle": 1,
+        "marked": 87
+      },
+      "outside_region_changed_values": 0,
+      "dense_1205": {
+        "cases": 1205,
+        "collision_pairs_total": 0,
+        "regression_counts": {
+          "area": 0,
+          "compression": 42,
+          "stretch": 0,
+          "angle": 3,
+          "marked": 285
+        },
+        "worst_regression": {
+          "area": {
+            "value": 0.0,
+            "flex": null,
+            "twist": null
+          },
+          "compression": {
+            "value": 0.034032838272377686,
+            "flex": 10.5,
+            "twist": -45.0
+          },
+          "stretch": {
+            "value": 0.0,
+            "flex": null,
+            "twist": null
+          },
+          "angle": {
+            "value": 0.1873391365820627,
+            "flex": 22.5,
+            "twist": -45.0
+          },
+          "marked": {
+            "value": 5.0,
+            "flex": 106.0,
+            "twist": -45.0
+          }
+        }
+      }
+    },
+    {
+      "label": "quality_refine_v3",
+      "directory": "<LOCAL_WORK_DIR>\\results_quality_refine",
+      "candidate_sha256": "11309c4eed0c12167680eb4838b035cb7cda093595fdb414778aab1f79b09bbb",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 63,
+      "training_baseline_pairs": 410,
+      "training_candidate_pairs": 0,
+      "training_quality": {"area": 0.0, "compression": 0.023828433682097083, "stretch": 0.0, "angle": 0.0, "marked": 36.0},
+      "training_structural_cases": 2,
+      "screening_totals": {"-45": {"baseline_pairs": 803, "candidate_pairs": 0}, "0": {"baseline_pairs": 801, "candidate_pairs": 0}, "45": {"baseline_pairs": 801, "candidate_pairs": 0}},
+      "screening_worst_regression": {"area": 0.0, "compression": 0.013303352485247721, "stretch": 0.0, "angle": 0.0, "marked": 4.0},
+      "screening_regression_counts": {"area": 0, "compression": 4, "stretch": 0, "angle": 0, "marked": 57},
+      "outside_region_changed_values": 0,
+      "validation_scope": "Numeric 363-pose screening only; no dense or Blender verification."
+    },
+    {
+      "label": "quality_from_third_v3",
+      "directory": "<LOCAL_WORK_DIR>\\results_quality_from_third",
+      "candidate_sha256": "54a964ced0a253ad00753c59d273471d13cc27efcbc45467a0134e894cac00b0",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 63,
+      "training_baseline_pairs": 410,
+      "training_candidate_pairs": 0,
+      "training_quality": {"area": 0.0, "compression": 0.06433580064430955, "stretch": 0.0, "angle": 0.0, "marked": 114.0},
+      "training_structural_cases": 3,
+      "screening_totals": {"-45": {"baseline_pairs": 803, "candidate_pairs": 0}, "0": {"baseline_pairs": 801, "candidate_pairs": 0}, "45": {"baseline_pairs": 801, "candidate_pairs": 0}},
+      "screening_worst_regression": {"area": 0.00006926784910021855, "compression": 0.02802431975080888, "stretch": 0.0, "angle": 0.0, "marked": 10.0},
+      "screening_regression_counts": {"area": 2, "compression": 11, "stretch": 0, "angle": 0, "marked": 78},
+      "outside_region_changed_values": 0,
+      "validation_scope": "Numeric 363-pose screening only; no dense or Blender verification."
+    },
+    {
+      "label": "quality_coordinate_v4",
+      "directory": "<LOCAL_WORK_DIR>\\results_quality_coordinate",
+      "candidate_sha256": "eb545df463e7998c4ae11fa0608613605b01363f94e5585a3b802efa8fcf76f8",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 63,
+      "training_baseline_pairs": 410,
+      "training_candidate_pairs": 0,
+      "training_quality": {"area": 0.0, "compression": 0.005493847904132099, "stretch": 0.0, "angle": 0.0, "marked": 0.0},
+      "training_structural_cases": 2,
+      "screening_totals": {"-45": {"baseline_pairs": 803, "candidate_pairs": 0}, "0": {"baseline_pairs": 801, "candidate_pairs": 0}, "45": {"baseline_pairs": 801, "candidate_pairs": 0}},
+      "screening_worst_regression": {"area": 0.0, "compression": 0.004556856045590307, "stretch": 0.0, "angle": 0.0, "marked": 0.0},
+      "screening_regression_counts": {"area": 0, "compression": 2, "stretch": 0, "angle": 0, "marked": 0},
+      "outside_region_changed_values": 0,
+      "dense_1205": {"cases": 1205, "collision_pairs_total": 0, "regression_counts": {"area": 0, "compression": 7, "stretch": 0, "angle": 0, "marked": 0}},
+      "blender_363": {"cases": 363, "total_full_pairs": 0, "max_numeric_error": 8.503568716737483e-06, "source_hash_unchanged": true}
+    },
+    {
+      "label": "quality_zero_regression_v5",
+      "directory": "<LOCAL_WORK_DIR>\\results_quality_zero_training",
+      "candidate_sha256": "6205de294c447eb06f2a371bc33cd1c3c50f11bb8c67295a0a82705cf19924dd",
+      "source_sha256": "72fb539e4c83df3f164264fb7d23f6c283f3959b4fddb0acc80d8f3be9a4cf1f",
+      "training_poses": 63,
+      "training_baseline_pairs": 410,
+      "training_candidate_pairs": 0,
+      "training_quality": {"area": 0.0, "compression": 0.0, "stretch": 0.0, "angle": 0.0, "marked": 0.0},
+      "training_structural_cases": 0,
+      "screening_totals": {"-45": {"baseline_pairs": 803, "candidate_pairs": 0}, "0": {"baseline_pairs": 801, "candidate_pairs": 0}, "45": {"baseline_pairs": 801, "candidate_pairs": 0}},
+      "screening_worst_regression": {"area": 0.0, "compression": 0.0, "stretch": 0.0, "angle": 0.0, "marked": 0.0},
+      "screening_regression_counts": {"area": 0, "compression": 0, "stretch": 0, "angle": 0, "marked": 0},
+      "outside_region_changed_values": 0,
+      "dense_1205": {"cases": 1205, "collision_pairs_total": 0, "regression_counts": {"area": 0, "compression": 0, "stretch": 0, "angle": 0, "marked": 0}},
+      "blender_363": {"cases": 363, "total_full_pairs": 0, "max_numeric_error": 8.503568716737483e-06, "source_hash_unchanged": true, "status_counts": {"no_flag": 210, "review": 153, "area": 0}},
+      "status": "Best validated candidate; numeric and Blender evidence complete, human/MMD acceptance still pending."
+    }
+  ]
+}

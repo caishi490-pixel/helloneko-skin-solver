@@ -1,0 +1,36 @@
+﻿{
+  "status": "PASS",
+  "candidate": "<LOCAL_WORK_DIR>\\results_quality_zero_training\\candidate.npz",
+  "candidate_sha256": "6205de294c447eb06f2a371bc33cd1c3c50f11bb8c67295a0a82705cf19924dd",
+  "training_poses": 63,
+  "numeric_integer_poses": 363,
+  "numeric_dense_poses": 1205,
+  "numeric_collision_pairs": 0,
+  "numeric_regression_counts": {
+    "area": 0,
+    "compression": 0,
+    "stretch": 0,
+    "angle": 0,
+    "marked": 0
+  },
+  "blender_cases": 363,
+  "blender_full_mesh_collision_pairs": 0,
+  "blender_max_numeric_error": 8.503568716737483e-06,
+  "source_hash_unchanged": true,
+  "outside_region_changed_values": 0,
+  "only_final_fraction_change": {
+    "vertex": 13795,
+    "from": 0.8,
+    "to": 0.82
+  },
+  "comparison_image_size": [
+    1600,
+    1200
+  ],
+  "remaining_acceptance": [
+    "Human visual/blind review",
+    "Native MMD validation",
+    "Optional PMX/Blend writeback",
+    "Cross-character validation"
+  ]
+}
