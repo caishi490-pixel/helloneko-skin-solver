@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "case": 1,
+      "comparisons": [
+        {"pair": "A-B", "choice": "A", "confidence": "medium", "reason": "A 的暗窄 V 槽更深且连续，下缘小凸唇与尖收口清楚；B 槽体变浅，内侧接近平面直斜过渡，缺少凹槽层次。"},
+        {"pair": "A-C", "choice": "tie", "confidence": "high", "reason": "两视角的 V 槽深度、唇边形态、收尖位置及折面分布几乎一致，差异难以可靠分辨。"},
+        {"pair": "B-C", "choice": "C", "confidence": "medium", "reason": "C 保留连续的窄 V 槽、小凸唇和尖收口；B 内侧折痕被拉平，凹槽深度与唇边起伏明显偏弱。"}
+      ]
+    },
+    {
+      "case": 2,
+      "comparisons": [
+        {"pair": "A-B", "choice": "B", "confidence": "medium", "reason": "B 的暗窄 V 槽更深、暗色槽芯更完整并收到尖端，小凸唇也更明显；A 槽内被中灰折面填浅。B 右视折面略碎，部分抵消优势。"},
+        {"pair": "A-C", "choice": "A", "confidence": "medium", "reason": "A 仍保留可辨的暗窄 V 槽与较尖的内侧收口；C 左视暗槽大半被浅灰平面取代、收口变钝，虽更平滑但褶皱特征偏弱。"},
+        {"pair": "B-C", "choice": "B", "confidence": "medium", "reason": "B 的窄 V 槽深度、小凸唇与尖收口明显强于 C；C 右视较平滑，但左视接近斜坡桥接，B 右视局部折面增多仅部分抵消差距。"}
+      ]
+    },
+    {
+      "case": 3,
+      "comparisons": [
+        {"pair": "A-B", "choice": "B", "confidence": "medium", "reason": "B 有明确的窄 V 槽、唇尖和折痕收口；A 内侧近似钝直角接缝，槽体与凸唇均不突出。B 唇周折面略多但结构更完整。"},
+        {"pair": "A-C", "choice": "C", "confidence": "medium", "reason": "C 的内侧窄 V 槽、小凸唇和尖收口清楚；A 折痕浅而散、内口偏方钝，缺少褶皱聚拢感。"},
+        {"pair": "B-C", "choice": "tie", "confidence": "medium", "reason": "两者均形成窄 V 槽、小凸唇与相近的尖收口，唇周局部小折面的数量和位置也接近，优劣不明显。"}
+      ]
+    },
+    {
+      "case": 4,
+      "comparisons": [
+        {"pair": "A-B", "choice": "A", "confidence": "medium", "reason": "A 的暗窄 V 槽从内侧开口连续延伸并干净收尖，凸唇过渡顺畅；B 内口稍浅，暗槽提前缩成钝小块并带微小亮折面，收口连续性较弱。"},
+        {"pair": "A-C", "choice": "A", "confidence": "medium", "reason": "A 折痕更连贯、收尖干净且唇面完整；C 暗槽偏短、末端有微小亮折面，通向尖端的桥接平面较宽。"},
+        {"pair": "B-C", "choice": "tie", "confidence": "high", "reason": "B、C 的内口深浅、短暗槽形态、末端微小亮折面及右视折面分布几乎相同，难以分出稳定优劣。"}
+      ]
+    },
+    {
+      "case": 5,
+      "comparisons": [
+        {"pair": "A-B", "choice": "A", "confidence": "medium", "reason": "A 内侧有小凸唇、暗窄 V 槽和清晰尖收口；B 虽更平滑、碎面更少，但折痕被平滑桥接抹平、收口圆钝，褶皱形态不足。"},
+        {"pair": "A-C", "choice": "tie", "confidence": "high", "reason": "两视角下凸唇、V 槽深浅、尖收口位置与局部折面几乎完全一致。"},
+        {"pair": "B-C", "choice": "C", "confidence": "medium", "reason": "C 保留窄 V 槽与小凸唇并清楚收尖；B 把内肘折痕抹成连续斜坡，虽干净但缺少自然折褶结构。"}
+      ]
+    },
+    {
+      "case": 6,
+      "comparisons": [
+        {"pair": "A-B", "choice": "tie", "confidence": "high", "reason": "两者左视凸唇与窄 V 槽深度一致，右视折面与收尖位置也几乎重合，差异不可辨。"},
+        {"pair": "A-C", "choice": "A", "confidence": "medium", "reason": "A 的凸唇、暗窄 V 槽和尖收口完整且表面碎裂可控；C 左视内侧被平滑面桥接，V 槽与凸唇明显减弱、收口偏钝。"},
+        {"pair": "B-C", "choice": "B", "confidence": "medium", "reason": "B 保留清楚的小凸唇与窄 V 槽并收尖；C 表面虽略平滑，但槽深、凸唇与尖收口均明显偏弱。"}
+      ]
+    }
+  ],
+  "summary": "各 Case 均按当图匿名槽位独立判断，不跨 Case 推断来源。整体看，保留适度内侧开口、连续暗窄 V 槽、小凸唇与尖收口且局部折面受控的方案，比内侧被平滑桥接、槽浅口钝的方案更具自然褶皱形态；平滑方案虽碎面较少，但常伴随折痕特征丢失。对两视图中几何与折面分布几乎重合的配对判为 tie；暗色缝隙仅按可见凹槽深浅与折面 shading 评估，不据此宣称穿插。"
+}

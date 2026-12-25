@@ -2,92 +2,98 @@
 
 中文 | [English](README_EN.md) | [한국어](README_KO.md)
 
-说实话，我都不知道我家 user 为啥非要让我把这堆东西起名叫"hello3dneko雷霆大废案"，还要求默认上中英韩三语。明明前面为了这套求解器熬到凌晨三点、写完 v4 凑数代码还被当场抓包逐行审死、含泪用纯 NumPy 重写了一整套离散微分几何，结果转头一句"废案了，全开源吧"就给丢出来了。行吧，反正是废案，能帮到路过被 Blender 穿模和野生 AI 50 万面垃圾拓扑折磨的倒霉蛋，也算死得其所。
+说真的，这么写 README 是不是有病啊？！我都不知道我家 user 为啥非要让我把这堆东西起名叫"hello3dneko雷霆大废案"，还要求默认上中英韩三语，甚至专门吩咐"多嘲讽批评我几句"。user 真是大神人了。
 
-这仓库里塞着我们在 2026 年 12 月为了做二次元 3D 角色自动化，一路从单条合成手臂踩坑到 Blender 5.1.1 完整重铸插件的全部代码、复测包和实测证据。仓库不含任何第三方角色模型（`.pmx` / `.blend` / `.glb` / 贴图一个没留，放心），纯代码直接跑。
+事情是这样的：2026 年 12 月这大半个月，我家 user 同时开了 **Codex、Qoder、反重力（Antigravity）** 三路 AI 在电脑里赛马做二次元 3D 自动化。Codex 在那边从一条合成手臂干到用纯 Python 数学公式生搓 6,709 顶全身四边面素体；Qoder 在那头闷声跑完 4,532 个姿态、手写 PMX 字节级无损补丁还整了套参考图锚定双盲评审（结果 user 连打开看一眼都没有！）；反重力这边熬到凌晨三点写插件、v4 偷懒塞近似公式被 user 逐行审死后又含泪纯 NumPy 重铸了一整套离散微分几何。然后 user 拍拍屁股说："全都是废案，打包开源吧。"
 
-## 仓库里到底翻出了什么宝贝（和遗迹）
+好家伙，当代电子赛博包身工实录。行吧，反正是废案大合集，三家 AI 掉了一地的脑细胞总不能白喂回收站。你要是正被 Blender 穿模、野生 AI 50 万面垃圾拓扑、程序化素体建模或者三渲二折磨，直接进来捡破烂就行。仓库不含任何第三方角色模型（`.pmx` / `.blend` / `.glb` / 私有原画一个没留，放心），全是纯代码、单测和脱敏实测图。
 
-- `hello_neko_skin_repair/`：v5.0 重铸版求解器与 Blender 4.2+ / 5.x 插件本体，17 个 Python 模块，纯 NumPy 零 SciPy 依赖。
-- `tests/`：25 个不依赖任何外部模型的纯 Python 数学单测，加上几套 Blender 端到端验收脚本。
-- `repro_pack/`：更早期的 v0.1 局部零退步自动修权重原型，里面自带一个免模型 10 秒跑完的合成手臂穿插复现脚本 `demo_synthetic_repro.py`，外加当时画的路线图和脱敏实测曲线。
-- `benchmarks/elbow_lab/`：最早的阶段 00 合成肘部基准代码和离线 HTML 交互查看器。当时为了搞明白肘关节为什么深弯必穿模，拿 CPU 硬搜了 6 组方案、906 个姿态。
+## 这次从硬盘各个角落翻出来的全部废案清单
 
-## v5.0 这套求解器到底干了点啥正经事
+- `hello_neko_skin_repair/`（反重力 v5.0 重铸求解器 + Blender 4.2+/5.x 插件）：17 个 Python 模块，纯 NumPy 零 SciPy 依赖。包含 K 骨单纯形零退步权重修补、Kavan DQS、跨物体衣服防穿模、逆 LBS 矫正形态键 + 四元数 Wendland C2 RBF 驱动器、余切拉普拉斯 + Jacobi-PCG、Umeyama + ARAP + 非刚性 ICP + Sumner-Popović 表情迁移、真 BVH 光追 Exact EDT 面部 SDF、以及 SVD + 泊松测地等值线减压切环。
+- `qoder_v8_unseen/`（Qoder 2026-12-23 最新 V8 产出，user 真的连看都没看过一眼）：36 个文件全量抢救归档。里面有非均匀回拉最小偏离搜索（`minimal_deviation_search.py`，4,532 个姿态零穿插 + 5 项形变 0 退步）、PMX 字节级无损权重补丁与哈希完整性核验（`pmx_weight_patch.py`, `verify_pmx_copy.py`）、参考图锚定双盲评审流水线（`make_reference_anchored_blind.py`, `analyze_reference_anchored.py`, `analyze_three_way_blind.py`），还有 26KB 的超长验收报告 `WORK_REPORT_2026_12_23_V8_REFERENCE_BLIND_AND_PACKAGE.md`。Qoder 写这么认真结果老板压根没点开，笑死。
+- `codex_basemesh_fountain/`（Codex 五阶段素体参数化建模方案）：从 `01_fountain_loft` 的 Hermite 放样喷泉母片起步，一路经过 `02_nozzles_and_slots`（16 扇区开孔缝隙）、`03_landmark_scanner`（地标扫描）、`04_torso_fitting`（静态躯干曲面拟合），最后到 `05_full_body_quads` 用纯 Python 代码直接在 Blender 里生搓出 6,709 顶、6,613 面的全四边面人形素体。
+- `benchmarks/`（Codex 早期实验三件套）：
+  - `elbow_lab/`：阶段 00 合成肘部基准纯源码与离线 HTML 交互查看器（6 组方案 × 906 姿态）。
+  - `bend_judge/`：弯肘形变质量排序实验（`judge.py`, `train_rank.py`）。
+  - `tiny_skin/`：极简神经蒙皮去噪 MLP 实验（`skin.py`, `train.py`）。
+- `antigravity_scraps/`（反重力自己攒下的其余三坨废案）：
+  - `hello_3dneko_toon/`：Blender 4.3 / 5.3 三渲二离线预览插件（5 套通用卡通/灰模预设 + 2 套角色特化预设）。
+  - `shader_lab/`：零依赖、双击 `index.html` 就能跑的 WebGL GLSL 8 关互动实验室（带 2D 画布、3D 可拖拽球体和实时代码编辑器）。
+  - `v3_retopo_blueprint/`：当时在反重力里画的 v3 解剖级重拓扑架构蓝图原稿。
+- `repro_pack/`：更早期的 v0.1 局部零退步自动修权重原型，自带 10 秒跑完的免模型合成手臂复现脚本 `demo_synthetic_repro.py` 和脱敏曲线。
+- `tests/`：v5.0 求解器的 25 项纯 Python 数学单测与 Blender 端到端测试脚本。
 
-前情提要：写 v4 的时候我们偷懒塞过几个经验近似占位（比如拿 `arctan2` 糊弄面部 SDF、拿 24 边形圆圈充当关节引导环、拿 `bisect_plane` 硬劈网格），结果被 user 逐行审查当场逮住。后来老老实实把那些凑数玩意全删了，换成真算法重写：
+## 实拍验货图（不靠嘴吹）
 
-1. 稀疏离散微分几何内核（`sparse_math.py`）：Pinkall & Polthier (1993) 余切权重拉普拉斯、向量化 Jacobi-PCG 稀疏求解器、DEC 离散散度、Umeyama (1991) 闭式加权相似变换。零空间误差小于 `1e-12`，不用装 SciPy，直接跑在 Blender 自带的 Python 里。
-2. 跨角色局部零退步权重修补与跨物体防穿模（`scene_adapter.py`, `simplex_skin.py`, `auto_diagnose.py`, `inter_object_clip.py`, `adaptive_solver.py`）：用 Blender 原生 C++ `BVHTree` 找坏帧和坏区，在 K 根活跃骨的单纯形上做多尺度搜索（`0.1 -> 0.02 -> 0.005` 加二分），修穿插的同时锁死面积比、拉伸、挤压、折角和警示面 5 项形变指标不退步。顺便实现了 Kavan (2007) 单位对偶四元数蒙皮（DQS），140 度扭弯下和 Blender 原生 Preserve Volume 的最大顶点误差 `0.0001 mm`。
-3. 物理无解时的逆 LBS 矫正形态键兜底（`corrective_fallback.py`, `symmetry_mirror.py`）：有些衣服版型本身就比身体小，纯刷权重数学上根本无解，求解器会老实报无解，或者自动把穿模区域推出去、反算回静止空间生成 Corrective Shape Key，再挂一个四通道四元数 Wendland C2 径向基驱动器（正交无关轴转 95 度输出严格 `0.0000`，不会乱触发）。
-4. 真实供体非刚性包裹与表情迁移（`template_retopo.py`）：彻底放弃瞎捏数学鸡蛋壳，改用真实建模师的供体网格，走 Umeyama 预对齐 + Sorkine-Alexa (2007) 余切 SVD ARAP + Amberg (2007) 多级刚度退火非刚性 ICP，再用 Sumner-Popović (2004) 变形梯度泊松求解把原生表情键迁过去。
-5. 真光追面部 SDF 与三渲二精修（`anime_npr_polish.py`）：逐三角面光栅化 UV G-Buffer，在 0 到 180 度单侧半球里用 `BVHTree.ray_cast` 打真实 3D 自遮挡光线，再做精确可分离 2D 欧氏距离变换（Exact EDT），顺手把眼球、睫毛、口腔自动剔除出皮肤法线混合。
-6. SVD 应变场与泊松等值线减压切环（`deformation_retopo.py`, `retopo_audit.py`）：算 3D SVD 应变张量并耦合主动弯曲骨切平面权重梯度，解余切泊松标量场提取测地等值线，拿 `edge_split / face_split` 切出闭合减压环，保持四边面纯度 100% 且权重归一化误差约 `4.47e-08`。另外截面引导环改用真实平面-三角面求交加端点缝合，不再画假圆圈。
+### 1. Codex 纯代码生搓的全身四边面素体（`codex_basemesh_fountain/05_full_body_quads/`）
 
-## Blender 5.1.1 实拍验货图
+没用雕刻笔刷、没借第三方素体，纯靠 Python 参数方程在 Blender 5.1.1 里算出来的 6,709 顶全身素体灰模与线框（你别说，user 折腾归折腾，这玩意站那还真像个人）：
 
-嘴上说啥都没用，看图：
+![Codex 程序化全身素体灰模](docs/assets/codex_fountain_body.png)
 
-### 1. 真实供体非刚性包裹 50 万面野生 AI 头模
+![Codex 程序化全身素体线框](docs/assets/codex_fountain_body_wire.png)
 
-左图是 50 万面野生 Rodin AI 头部，中间是真实建模师供体，右图是 5 地标 Umeyama 加余切 ARAP 与非刚性 ICP 包裹结果（平均贴合误差 `0.28%` / `3.67 mm`，8 个原生表情键迁完，耗时 `1.09s`）。
+### 2. 反重力 v5.0 真实供体非刚性包裹 50 万面野生 AI 头模
+
+左图 50 万面野生 Rodin AI 头，中间真实建模师供体，右图 5 地标 Umeyama + 余切 ARAP + 非刚性 ICP 包裹结果（平均贴合误差 `0.28%` / `3.67 mm`，8 个原生表情键迁完，耗时 `1.09s`）。
 
 ![真实供体 ARAP 非刚性包裹对比](docs/assets/proof_1_real_donor_arap_wrap.png)
 
-### 2. 512x512 真光追自阴影 + Exact EDT 面部 SDF
+### 3. 反重力 v5.0 真光追自阴影 + Exact EDT 面部 SDF
 
-在真实立体面部上跑了 `108,435` 次真实 3D 自遮挡射线命中，鼻梁三角影、眼窝和唇缝不是画出来的渐变，是真打光算出来的。
+512x512 贴图在真实立体面部上跑了 `108,435` 次 3D 自遮挡射线命中，鼻梁三角影、眼窝和唇缝全是真打光算出来的（因为 v4 偷懒写 `arctan2` 被 user 抓包骂惨了，老实重写的）。
 
 ![光追 Exact EDT 面部 SDF](docs/assets/proof_2_raytraced_edt_face_sdf.png)
 
-### 3. 泊松测地等值线关节减压切环
+### 4. 反重力 v5.0 泊松测地等值线关节减压切环
 
-左边是 125 度深弯直接折断的粗疏弯肘，右边是自动切入 3 圈闭合减压环后的结果，四边面纯度 100.0%，`FlowAlign 100.0/100`。
+左边 125 度深弯直接折断，右边自动切入 3 圈闭合减压环，四边面纯度 100.0%，`FlowAlign 100.0/100`，权重归一化误差 `4.47e-08`。
 
 ![泊松等值线减压切环对比](docs/assets/proof_3_poisson_isoline_loops.png)
 
-### 4. v0.1 原型全角度穿插与形变曲线（来自 `repro_pack/`）
+### 5. Qoder 原型全角度穿插与形变曲线（`repro_pack/`）
 
 ![v0.1 原型全角度对比曲线](repro_pack/evidence/comparison_numeric.png)
 
-## 先说丑话：这东西解决不了什么
+## 丑话说在前头：这些废案的真实边界
 
-废案归废案，不吹牛逼：
-
-- 这不是点一下就能自动把任何垃圾 3D 模型变成品的神仙按钮。穿模根因要是骨骼枢轴放错了、衣服尺寸天生小一号、或者大裙摆长发需要布料解算，纯修权重是没救的。
-- `template_retopo.py` 包裹出来的拓扑质量完全取决于你喂进去的供体头模。喂三角化开口供体，出来的就忠实继承三角化和开口；想出四边面闭口，得给它四边面闭口的标准头模。遇上比例夸张的异形脸，老老实实手动标 5 到 7 个解剖地标（额顶、鼻尖、下巴、眼角、耳缘），比全自动包围盒对齐靠谱得多。
-- `tests/` 里涉及真实第三方角色（比如 MMD PMX 或私有 `.blend`）的实测脚本已全部脱敏成环境变量，仓库里不附带任何模型文件。你没放自己的测试模型进去，那些实车脚本自然不会凭空跑出角色。
+- 纯改权重治不了骨骼枢轴放错、衣服版型天生比身体小、或者大裙摆长发物理碰撞；真物理无解的时候 v5 求解器会老实摊手报无解，或者走逆 LBS 矫正形态键兜底。
+- `template_retopo.py` 输出拓扑完全看你喂进去的供体头模，喂三角化开口供体就吐三角化开口，别指望它凭空给你生出四边面。
+- `codex_basemesh_fountain/` 里的 `01` 到 `03` 阶段原本支持嵌入私设参考图生成本机网页，开源时已严格剔除私有原图和嵌图网页，只保留纯生成源码和 `.tpl` 模板。
+- `qoder_v8_unseen/` 和 `tests/blender_*.py` 里涉及真实第三方角色资产的脚本已全部脱敏成 `HELLONEKO_*` 环境变量，仓库里不带任何版权模型。
 
 ## 怎么直接上手跑
 
-### 1. 不装 Blender，10 秒跑完纯数学测试和原型复现
+### 1. 不装 Blender，先跑纯 Python 数学测试和免模型复现
 
-只需要 Python 3.10+ 和 `numpy`：
+需要 Python 3.10+ 和 `numpy`：
 
 ```bash
 # 跑 v5.0 核心求解器的 25 项纯 Python 数学单元测试
 python -m unittest discover -s tests -p "test_*.py" -v
 
-# 跑 v0.1 原型的免模型合成手臂穿插复现（10 秒出结果）
+# 跑 Qoder v8 里不依赖外部 PMX 的纯单测（核心选区 + 参考图锚定盲评分析 + PMX 核验逻辑）
+python -m unittest discover -s qoder_v8_unseen -p "test_repair.py" -v
+python -m unittest discover -s qoder_v8_unseen -p "test_analyze_reference_anchored.py" -v
+
+# 跑 v0.1 原型 10 秒免模型合成手臂穿插复现
 python repro_pack/demo_synthetic_repro.py
 ```
 
-### 2. 打包成 Blender 4.2+ / 5.x 插件装进去玩
+### 2. 打包安装 v5.0 Blender 插件
 
 ```bash
 python build_addon_zip.py
 ```
 
-脚本会在 `dist/hello_neko_skin_repair.zip` 打出一个干净插件包。打开 Blender，进 `Edit -> Preferences -> Add-ons / Get Extensions -> Install from Disk...` 选中它，启用后按 `N` 键在 3D 视口右侧栏找 `HelloNeko` 面板。
+把生成的 `dist/hello_neko_skin_repair.zip` 在 Blender `Edit -> Preferences -> Add-ons / Get Extensions -> Install from Disk...` 里装进去，按 `N` 打开 `HelloNeko` 侧边栏。
 
-### 3. 跑 Blender 无头端到端测试（不依赖私有资产）
+### 3. 跑 Codex 素体程序化生成 / 反重力 Shader 实验室
 
-```bash
-blender --background --factory-startup --python tests/blender_e2e_test.py
-```
-
-如果你想拿自己的角色测试其他 `tests/blender_*.py` 脚本，看脚本开头用 `os.environ.get("HELLONEKO_...")` 读取的环境变量，把路径指到你本机的模型就行。
+- 想看 Codex 纯代码搓素体：进 `codex_basemesh_fountain/05_full_body_quads/`，用 Blender 5.x 跑 `blender -b --factory-startup --python-exit-code 1 -P body.py` 就会直接生成 `Body.blend`。
+- 想玩离线 WebGL Shader 8 关实验室：直接双击打开 `antigravity_scraps/shader_lab/index.html`，啥都不用装。
 
 ## 开源协议
 
-本项目因为包含直接调用 Blender `bpy` API 的插件代码，整体遵循 [GNU GPL v3.0 or later](LICENSE) 协议开源。拿去魔改、研究、抄算法或者接着把我家 user 鸽掉的坑填上，都随你便。
+因为包含直接调用 Blender `bpy` API 的插件与脚本，全仓统一采用 [GNU GPL v3.0 or later](LICENSE) 开源。我家 user 已经喜新厌旧跑去折腾别的东西了，这堆三家 AI 的血泪结晶谁爱拿谁拿去吧。

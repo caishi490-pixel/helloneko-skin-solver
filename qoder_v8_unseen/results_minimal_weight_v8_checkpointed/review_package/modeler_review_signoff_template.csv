@@ -1,0 +1,6 @@
+pose_id,flex_deg,twist_deg,original_local_collision_pairs,v8_local_collision_pairs,clean_image_path,collision_image_path,reviewer_name,review_date,v8_naturalness_acceptable_yes_no,v8_overall_preference_vs_original_V5,worst_visible_defect_if_any,collision_evidence_checked_yes_no,overall_stage02_local_visual_signoff_yes_no,notes
+1,66.5,-33.5,0,0,clean_grey_no_red/pose01_flex66p5_twist-33p5_clean.png,collision_evidence_red_faces/pose01_flex66p5_twist-33p5_collision_red.png,,,,,,,,
+2,120,45,25,0,clean_grey_no_red/pose02_flex120_twistp45_clean.png,collision_evidence_red_faces/pose02_flex120_twistp45_collision_red.png,,,,,,,,
+3,120,-45,27,0,clean_grey_no_red/pose03_flex120_twist-45_clean.png,collision_evidence_red_faces/pose03_flex120_twist-45_collision_red.png,,,,,,,,
+4,104.5,-45,16,0,clean_grey_no_red/pose04_flex104p5_twist-45_clean.png,collision_evidence_red_faces/pose04_flex104p5_twist-45_collision_red.png,,,,,,,,
+5,90,45,14,0,clean_grey_no_red/pose05_flex90_twistp45_clean.png,collision_evidence_red_faces/pose05_flex90_twistp45_collision_red.png,,,,,,,,

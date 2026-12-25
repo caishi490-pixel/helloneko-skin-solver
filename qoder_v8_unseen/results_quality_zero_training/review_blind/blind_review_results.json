@@ -1,0 +1,65 @@
+{
+  "review_type": "Independent AI visual blind review; not human or character-modeler acceptance",
+  "candidate": "quality_zero_regression_v5",
+  "candidate_npz_sha256": "6205de294c447eb06f2a371bc33cd1c3c50f11bb8c67295a0a82705cf19924dd",
+  "mapping_file": "organizer_only/blind_mapping.json",
+  "image_design": "Unlabeled gray surfaces, no red overlays, only A/B labels; each image contains hinge-side and oblique interior views. A/B mapping was sealed separately and decoded only after reviews.",
+  "cases": [
+    {"case": 1, "flex": 73, "twist": -45, "A": "original", "B": "candidate"},
+    {"case": 2, "flex": 88.5, "twist": -30, "A": "original", "B": "candidate"},
+    {"case": 3, "flex": 90, "twist": 45, "A": "original", "B": "candidate"},
+    {"case": 4, "flex": 104.5, "twist": -45, "A": "original", "B": "candidate"},
+    {"case": 5, "flex": 120, "twist": -45, "A": "candidate", "B": "original"},
+    {"case": 6, "flex": 120, "twist": 45, "A": "candidate", "B": "original"}
+  ],
+  "reviews": [
+    {
+      "reviewer": "independent_ai_review_1",
+      "protocol": "Reviewer was instructed to read only pair_01.png through pair_06.png and not the mapping.",
+      "raw_scores_note": "Scores and choices transcribed from the completed review; rationale_summary paraphrases the review.",
+      "decisions": [
+        {"case": 1, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "medium"},
+        {"case": 2, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "high"},
+        {"case": 3, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "high"},
+        {"case": 4, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "medium"},
+        {"case": 5, "A_score": 3, "B_score": 3, "choice": "tie", "decoded_choice": "tie", "confidence": "low"},
+        {"case": 6, "A_score": 3, "B_score": 3, "choice": "tie", "decoded_choice": "tie", "confidence": "low"}
+      ],
+      "rationale_summary": "Preferred the wider inner opening and shallower, more continuous crease of the original in cases 1-4. The candidate more often showed a narrow deep V groove, dark narrow fold band, or pinched pointed termination. Static images alone cannot prove intersection."
+    },
+    {
+      "reviewer": "independent_ai_review_2",
+      "protocol": "A separate agent received the six images without the mapping.",
+      "raw_scores_note": "Scores and choices transcribed from the completed review; rationale_summary paraphrases the review.",
+      "decisions": [
+        {"case": 1, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "medium"},
+        {"case": 2, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "high"},
+        {"case": 3, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "medium"},
+        {"case": 4, "A_score": 4, "B_score": 3, "choice": "A", "decoded_choice": "original", "confidence": "medium"},
+        {"case": 5, "A_score": 3, "B_score": 4, "choice": "B", "decoded_choice": "original", "confidence": "medium"},
+        {"case": 6, "A_score": 3, "B_score": 4, "choice": "B", "decoded_choice": "original", "confidence": "medium"}
+      ],
+      "rationale_summary": "Preferred the original in all six cases. The original's inner fold was judged more open and continuous; the candidate's narrow dark grooves and sharply closed fold tips were judged less natural."
+    }
+  ],
+  "decoded_totals": {
+    "candidate_wins": 0,
+    "original_wins": 10,
+    "ties": 2,
+    "decisions": 12,
+    "by_reviewer": [
+      {"candidate_wins": 0, "original_wins": 4, "ties": 2},
+      {"candidate_wins": 0, "original_wins": 6, "ties": 0}
+    ]
+  },
+  "conclusion": "V5 passes numeric and Blender collision/structural checks but is rejected as the visual finalist by these two AI reviews. It remains a research branch and must not be described as best, visually validated, or accepted by a human/modeler.",
+  "supporting_metric_observation": {
+    "summary": "V5 lowers maximum angle change in some poses while widening the angle-change tail and increasing the count of edges above 20 degrees. This matches the reviewers' description of narrow deep folds.",
+    "examples": [
+      {"flex": 73, "twist": -45, "angle_p95_original": 17.3131, "angle_p95_v5": 25.7219, "angle_gt20_original": 11, "angle_gt20_v5": 21},
+      {"flex": 88.5, "twist": -30, "angle_p95_original": 19.5593, "angle_p95_v5": 28.0651, "angle_gt20_original": 15, "angle_gt20_v5": 31},
+      {"flex": 90, "twist": 45, "angle_p95_original": 19.8531, "angle_p95_v5": 28.1283, "angle_gt20_original": 15, "angle_gt20_v5": 32},
+      {"flex": 104.5, "twist": -45, "angle_p95_original": 25.7247, "angle_p95_v5": 32.2989, "angle_gt20_original": 20, "angle_gt20_v5": 38}
+    ]
+  }
+}

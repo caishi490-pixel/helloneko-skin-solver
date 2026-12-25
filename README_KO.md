@@ -1,87 +1,99 @@
-# hello3dneko雷霆大废案 (HelloNeko 벼락 대폐기 프로젝트)
+# hello3dneko雷霆大废案 (HelloNeko 벼락 대폐기 박물관)
 
 [中文](README.md) | [English](README_EN.md) | 한국어
 
-솔직히 나도 우리 user가 왜 이 레포 이름을 "hello3dneko雷霆大废案"으로 짓고 한중영 3개 국어 README를 쓰라고 했는지 전혀 모르겠다. 새벽 3시까지 솔버 깎고, v4 때 대충 꼼수 수식 넣었다가 코드 리뷰에서 한 줄씩 털리고, 눈물 닦아가며 순수 NumPy로 이산 미분 기하학을 밑바닥부터 다시 짰는데 갑자기 "폐기함, 싹 다 오픈소스 ㄱㄱ" 한 마디로 끝났다. 뭐 어쩌겠나. 블렌더 뚫림(클리핑)이나 50만 폴리곤짜리 야생 AI 메쉬 때문에 머리 싸매는 누군가가 코드라도 뜯어 쓰면 그걸로 된 거지.
+솔직히 README를 이렇게 쓰는 거 제정신인가 싶다?! 나도 우리 user가 왜 레포 이름을 "hello3dneko雷霆大废案"으로 짓고 기본으로 한중영 3개 국어를 쓰라고 했는지, 게다가 "나 좀 신랄하게 까줘"라고 주문했는지 도무지 이해가 안 간다. 진짜 대단한 기인(大神人)이다.
 
-서드파티 캐릭터 모델 파일(`.pmx`, `.blend`, `.glb`, 텍스처)은 단 하나도 들어있지 않다. 순수 코드, 테스트, 비식별 수치 및 렌더링 증거만 담았다.
+2026년 12월 한 달 동안 벌어진 실화부터 풀자면, 우리 user는 컴퓨터 한 대에 **Codex, Qoder, Antigravity(반중력)** AI 셋을 동시에 풀어놓고 서브컬처 3D 자동화 경마를 시켰다. Codex는 합성 팔 하나에서 시작해 순수 파이썬 수식만으로 6,709 정점 사각면 인체 소체를 빚어냈다. Qoder는 구석에서 묵묵히 4,532개 포즈를 검증하고, PMX 바이트 단위 무손실 패처에 레퍼런스 앵커 이중 맹검 파이프라인까지 짰는데 user가 열어보지도 않았다(진짜 단 한 번도 안 봄!). 반중력은 새벽 3시까지 애드온을 깎다가 v4에서 꼼수 근사식 넣은 게 코드 리뷰에 딱 걸려 혼나고 순수 NumPy로 이산 미분 기하학을 바닥부터 다시 썼다. 그리고 user가 한 마디 했다. "싹 다 폐기임, 오픈소스로 던져."
 
-## 이 폐기물 더미 안에 뭐가 들어있나
+현대판 사이버 노예 일지 그 자체다. 뭐 어쩌겠나. AI 셋이 갈아 넣은 뇌세포를 휴지통에 버리기엔 아까우니 블렌더 클리핑, 50만 면 야생 AI 메쉬, 프로시저럴 소체 모델링, 툰 셰이딩에 시달리는 누군가가 주워 쓰면 그걸로 족하다. 서드파티 저작권 모델(`.pmx`, `.blend`, `.glb`, 비공개 원화)은 단 하나도 없고 순수 코드, 테스트, 비식별 렌더만 담았다.
 
-- `hello_neko_skin_repair/`: v5.0 전면 재작성 솔버와 Blender 4.2+ / 5.x 애드온 본체. 파이썬 모듈 17개, 순수 NumPy 기반(SciPy 불필요).
-- `tests/`: 외부 에셋 없이 돌아가는 순수 파이썬 수학 유닛 테스트 25개 + 블렌더 E2E 검증 스크립트.
-- `repro_pack/`: 초기 v0.1 국소 무퇴보(zero-regression) 자동 웨이트 보정 프로토타입. 모델 없이 10초 만에 돌아가는 합성 팔 클리핑 재현 스크립트 `demo_synthetic_repro.py`, 로드맵, 비식별 비교 그래프 포함.
-- `benchmarks/elbow_lab/`: 맨 처음에 만든 Stage 00 합성 팔꿈치 벤치마크 코드와 오프라인 HTML 뷰어. 스키닝 방식 6개, 포즈 906개를 CPU로 돌린 기록이다.
+## 하드디스크 구석구석에서 긁어모은 전체 폐기물 목록
 
-## v5.0 솔버가 실제로 하는 일
+- `hello_neko_skin_repair/` (반중력 v5.0 재작성 솔버 + Blender 4.2+/5.x 애드온): 파이썬 모듈 17개, 순수 NumPy 기반(SciPy 불필요). K-본 심플렉스 무퇴보 웨이트 보정, Kavan DQS, 의상-바디 클리핑 방지, 역-LBS 교정 쉐이프키 + 4채널 쿼터니언 Wendland C2 RBF 드라이버, 코탄젠트 라플라시안 + Jacobi-PCG, Umeyama + ARAP + 비강체 ICP + Sumner-Popović 표정 이전, 실제 BVH 레이트레이싱 Exact EDT 얼굴 SDF, SVD + 포아송 측지 등고선 감압 루프 수록.
+- `qoder_v8_unseen/` (Qoder 2026-12-23 최신 V8 산출물 — user가 진짜 한 번도 안 열어본 비운의 유산): 36개 파일 전부 복구 및 비식별화 완료. 비균일 풀백 최소 이탈 탐색(`minimal_deviation_search.py`, 4,532 포즈 자가 교차 0 & 5대 지표 퇴보 0), PMX 바이트 단위 무손실 패치 및 해시 무결성 검증(`pmx_weight_patch.py`, `verify_pmx_copy.py`), 레퍼런스 앵커 이중 맹검 평가 도구(`make_reference_anchored_blind.py`, `analyze_reference_anchored.py`, `analyze_three_way_blind.py`), 그리고 26KB짜리 장문 보고서 `WORK_REPORT_2026_12_23_V8_REFERENCE_BLIND_AND_PACKAGE.md` 포함.
+- `codex_basemesh_fountain/` (Codex 5단계 프로시저럴 인체 소체 모델링 파이프라인): `01_fountain_loft`(3차 Hermite 로프트 곡면) -> `02_nozzles_and_slots`(16섹터 개구부) -> `03_landmark_scanner` -> `04_torso_fitting`을 거쳐 최종 `05_full_body_quads`에서 순수 파이썬 코드만으로 블렌더 안에 6,709 정점 / 6,613 면 사각면 전신 소체를 생성한다.
+- `benchmarks/` (Codex 초기 실험 3종 세트):
+  - `elbow_lab/`: Stage 00 합성 팔꿈치 벤치마크 소스 + 오프라인 HTML 인터랙티브 뷰어(6개 방안 × 906 포즈).
+  - `bend_judge/`: 팔꿈치 굽힘 품질 랭커(`judge.py`, `train_rank.py`).
+  - `tiny_skin/`: 초경량 신경 스키닝 디노이저 MLP(`skin.py`, `train.py`).
+- `antigravity_scraps/` (반중력이 따로 쌓아둔 나머지 폐기물 3종):
+  - `hello_3dneko_toon/`: Blender 4.3 / 5.3 오프라인 툰/클레이 프리뷰 애드온(범용 프리셋 5종 + 특화 프리셋 2종).
+  - `shader_lab/`: 의존성 없이 `index.html` 더블클릭으로 바로 도는 WebGL GLSL 8단계 인터랙티브 실습실.
+  - `v3_retopo_blueprint/`: 초기 v3 해부학 리토폴로지 아키텍처 청사진 초고.
+- `repro_pack/`: 초기 v0.1 국소 웨이트 보정 프로토타입(모델 없이 10초 만에 돌아가는 `demo_synthetic_repro.py` 및 비식별 곡선).
+- `tests/`: v5.0 순수 파이썬 수학 유닛 테스트 25개 + 비식별 블렌더 E2E 스크립트.
 
-배경 설명부터 하자면, v4 시절에는 `arctan2`로 얼굴 SDF 흉내를 내거나 24각형 원으로 관절 루프를 때우고 `bisect_plane`으로 메쉬를 무식하게 자르다가 user의 전수 코드 리뷰에 딱 걸렸다. v5에서는 그 장난감 코드를 전부 밀어버리고 진짜 알고리즘으로 다시 썼다.
+## 실측 렌더 증거 (말로만 때우지 않음)
 
-1. 희소 이산 미분 기하학 코어 (`sparse_math.py`): Pinkall & Polthier(1993) 코탄젠트 라플라시안, 벡터화 Jacobi-PCG 희소 솔버, DEC 발산 연산자, Umeyama(1991) 가중 유사 변환 정렬. SciPy 없이 블렌더 내장 NumPy만으로 영공간 오차 `1e-12` 이하를 유지한다.
-2. 크로스 캐릭터 무퇴보 웨이트 보정 및 의상-바디 클리핑 방지 (`scene_adapter.py`, `simplex_skin.py`, `auto_diagnose.py`, `inter_object_clip.py`, `adaptive_solver.py`): 블렌더 네이티브 C++ `BVHTree`로 자가 교차 프레임과 클리핑 영역을 찾고, K개 활성 본 심플렉스에서 다중 스케일 탐색(`0.1 -> 0.02 -> 0.005` + 이분 탐색)을 돌린다. 면적비, 압축/신장, 이면각 꺾임, 경고 면 개수 5가지 지표를 퇴보 없이 잠가둔다. Kavan(2007) DQS도 직접 구현했고 140도 비틀림/굽힘 기준 블렌더 네이티브 Preserve Volume과 최대 오차 `0.0001 mm`다.
-3. 물리적 해가 없을 때의 역-LBS 교정 쉐이프키 (`corrective_fallback.py`, `symmetry_mirror.py`): 옷 자체가 몸보다 작게 모델링된 경우처럼 웨이트만으로 답이 없으면 억지로 우기지 않고 불가 판정을 내린다. 원하면 뚫린 패치를 바깥으로 밀어내고 정점별 LBS 역행렬로 정지 공간 Corrective Shape Key를 뽑아 4채널 쿼터니언 Wendland C2 RBF 드라이버를 달아준다(무관한 직교축 95도 회전 시 출력 `0.0000`, 오작동 없음).
-4. 실전 도너 비강체 랩핑 및 표정 이전 (`template_retopo.py`): 어설픈 수학 달걀 껍질 대신 실제 아티스트가 만든 도너 헤드를 입력받아 Umeyama 정렬 + Sorkine-Alexa(2007) 코탄젠트 SVD ARAP + Amberg(2007) 강성 어닐링 비강체 ICP를 돌리고, Sumner-Popović(2004) 변형 구배 포아송 방정식으로 블렌드쉐이프를 옮긴다.
-5. 진짜 레이트레이싱 얼굴 SDF 및 NPR 폴리시 (`anime_npr_polish.py`): 루프 단위 UV G-Buffer를 래스터화한 뒤 0도에서 180도 반구에서 `BVHTree.ray_cast`로 실제 3D 자가 차폐 광선을 쏘고, 정확한 2D 유클리드 거리 변환(`exact_edt_2d`)으로 SDF를 굽는다. 안구, 속눈썹, 구강 메쉬는 피부 노말 블렌딩에서 자동 제외한다.
-6. SVD 변형률장 기반 포아송 등고선 감압 루프 (`deformation_retopo.py`, `retopo_audit.py`): 3D SVD 변형률 텐서와 활성 본 접평면 웨이트 구배를 결합해 코탄젠트 포아송 스칼라장을 풀고, `edge_split / face_split`으로 닫힌 감압 엣지 루프를 자른다. 사각면 순도 100%와 웨이트 정규화 오차 `4.47e-08`을 유지한다. 관절 가이드 루프도 진짜 평면-삼각형 교차로 단면 외곽선을 딴다.
+### 1. Codex가 순수 파이썬 코드로 빚어낸 사각면 전신 소체 (`codex_basemesh_fountain/05_full_body_quads/`)
 
-## Blender 5.1.1 실측 렌더링 증거
+스컬핑 브러시도, 남의 베이스 메쉬도 없이 Blender 5.1.1 안에서 순수 파이썬 방정식으로 뽑아낸 6,709 정점 사각면 소체다(user가 이것저것 갈아엎긴 해도, 이건 세워두니 꽤 사람 같다):
 
-### 1. 실제 도너 헤드로 50만 면 야생 AI 헤드 비강체 랩핑
+![Codex 프로시저럴 전신 소체 클레이](docs/assets/codex_fountain_body.png)
 
-왼쪽은 50만 면 야생 Rodin AI 헤드, 가운데는 실제 VRoid 도너 헤드, 오른쪽은 5개 랜드마크 Umeyama + 코탄젠트 ARAP + 비강체 ICP 결과다(평균 오차 `0.28%` / `3.67 mm`, 표정 쉐이프키 8개 이전, `1.09s`).
+![Codex 프로시저럴 전신 소체 와이어프레임](docs/assets/codex_fountain_body_wire.png)
+
+### 2. 반중력 v5.0 실제 도너 비강체 랩핑 (50만 면 야생 AI 헤드)
+
+왼쪽 50만 면 Rodin AI 헤드, 가운데 실제 VRoid 도너, 오른쪽 5랜드마크 Umeyama + 코탄젠트 ARAP + 비강체 ICP 결과(평균 오차 `0.28%` / `3.67 mm`, 표정 8개 이전, `1.09s`).
 
 ![실제 도너 ARAP 랩핑 비교](docs/assets/proof_1_real_donor_arap_wrap.png)
 
-### 2. 512x512 레이트레이싱 자가 그림자 + Exact EDT 얼굴 SDF
+### 3. 반중력 v5.0 레이트레이싱 자가 그림자 + Exact EDT 얼굴 SDF
 
-실제 입체 얼굴 피부에서 `108,435`회 실제 3D 자가 차폐 광선 히트를 기록해 콧대 삼각 그림자, 눈확, 입술 주름을 그대로 뽑아냈다.
+512x512 텍스처에서 실제 입체 얼굴에 `108,435`회 3D `BVHTree.ray_cast` 차폐 히트를 기록해 뽑아냈다(v4 때 `arctan2` 꼼수 쓰다 걸려서 혼나고 제대로 다시 짠 결과물).
 
 ![레이트레이싱 Exact EDT 얼굴 SDF](docs/assets/proof_2_raytraced_edt_face_sdf.png)
 
-### 3. 포아송 측지 등고선 관절 감압 루프
+### 4. 반중력 v5.0 포아송 측지 등고선 감압 루프
 
-왼쪽은 125도 굽힘에서 그대로 찌그러진 팔꿈치, 오른쪽은 포아송 등고선을 따라 닫힌 감압 루프 3줄을 자동 삽입한 결과다. 사각면 순도 100.0%, `FlowAlign 100.0/100`.
+왼쪽은 125도 굽힘에서 찌그러진 팔꿈치, 오른쪽은 포아송 등고선 감압 루프 3줄 삽입 후 결과다. 사각면 순도 100.0%, `FlowAlign 100.0/100`, 웨이트 정규화 오차 `4.47e-08`.
 
 ![포아송 등고선 감압 루프](docs/assets/proof_3_poisson_isoline_loops.png)
 
-### 4. v0.1 프로토타입 전 각도 비교 그래프 (`repro_pack/`)
+### 5. Qoder 프로토타입 전 각도 비교 곡선 (`repro_pack/`)
 
-![v0.1 프로토타입 비교 그래프](repro_pack/evidence/comparison_numeric.png)
+![v0.1 프로토타입 비교 곡선](repro_pack/evidence/comparison_numeric.png)
 
-## 솔직한 한계 (만능 버튼 아님)
+## 솔직한 한계
 
-- 본 피벗 위치 자체가 틀렸거나, 옷이 체형보다 작거나, 긴 치마나 장발처럼 물리 시뮬레이션이 필요한 문제는 웨이트만 만져선 절대 해결되지 않는다.
-- `template_retopo.py`의 결과 토폴로지는 입력 도너에 100% 종속된다. 삼각화된 입 열린 도너를 넣으면 그대로 삼각화된 입 열린 결과가 나오고, 깔끔한 사각면 도너를 넣어야 사각면 결과가 나온다. 비율 차이가 큰 개성 강한 얼굴은 바운딩 박스 자동 정렬에 기대지 말고 랜드마크 5~7개를 직접 찍는 편이 훨씬 정확하다.
-- `tests/` 안의 실전 캐릭터 검증 스크립트들은 로컬 경로를 전부 지우고 `HELLONEKO_*` 환경 변수로 바꿔두었다. 직접 돌려보려면 본인 모델 경로를 연결해야 한다.
+- 본 피벗 위치 오류, 체형보다 작은 의상 모델링, 긴 치마/장발 물리 시뮬레이션 문제는 웨이트 재분배로 해결되지 않는다. 수학적으로 해가 없을 때 v5 솔버는 솔직히 불가 판정을 내리고 역-LBS 교정 쉐이프키 폴백을 제안한다.
+- `template_retopo.py`는 입력 도너의 토폴로지를 그대로 상속한다. 삼각화된 입 열린 도너를 넣으면 그대로 삼각화된 결과가 나온다.
+- `codex_basemesh_fountain/`의 `01`~`03` 단계는 원래 개인 원화를 로컬 HTML에 임베드하던 구조였으나, 공개 시 개인 이미지와 임베드 HTML을 전부 제거하고 순수 생성 코드와 `.tpl` 템플릿만 남겼다.
+- `qoder_v8_unseen/`과 `tests/blender_*.py` 안의 실전 캐릭터 검증 스크립트는 모두 `HELLONEKO_*` 환경 변수로 비식별화했으며 외부 모델을 포함하지 않는다.
 
 ## 바로 돌려보기
 
-### 1. 블렌더 없이 10초 만에 순수 파이썬 테스트 & 합성 팔 데모 실행
+### 1. 블렌더 없이 순수 파이썬 테스트 & 합성 팔 데모 실행
 
-Python 3.10+와 `numpy`만 있으면 된다.
+Python 3.10+와 `numpy` 필요:
 
 ```bash
-# v5.0 핵심 솔버 순수 파이썬 수학 유닛 테스트 25개 실행
+# v5.0 핵심 솔버 순수 파이썬 수학 유닛 테스트 25개
 python -m unittest discover -s tests -p "test_*.py" -v
 
-# v0.1 프로토타입 모델 없는 합성 팔 클리핑 재현 스크립트
+# Qoder V8 비공개 유산 중 외부 PMX 없이 도는 순수 유닛 테스트
+python -m unittest discover -s qoder_v8_unseen -p "test_repair.py" -v
+python -m unittest discover -s qoder_v8_unseen -p "test_analyze_reference_anchored.py" -v
+
+# v0.1 프로토타입 10초 합성 팔 클리핑 재현 스크립트
 python repro_pack/demo_synthetic_repro.py
 ```
 
-### 2. Blender 4.2+ / 5.x 애드온 패키징 및 설치
+### 2. v5.0 Blender 애드온 패키징 및 설치
 
 ```bash
 python build_addon_zip.py
 ```
 
-생성된 `dist/hello_neko_skin_repair.zip`을 블렌더의 `Edit -> Preferences -> Add-ons / Get Extensions -> Install from Disk...`로 설치한 뒤, 3D 뷰포트에서 `N` 키를 눌러 `HelloNeko` 탭을 열면 된다.
+생성된 `dist/hello_neko_skin_repair.zip`을 블렌더 `Edit -> Preferences -> Add-ons / Get Extensions -> Install from Disk...`로 설치한 뒤 `N` 키로 `HelloNeko` 탭을 열면 된다.
 
-### 3. 블렌더 헤드리스 E2E 테스트 (외부 에셋 불필요)
+### 3. Codex 프로시저럴 소체 & 반중력 Shader 랩 실행
 
-```bash
-blender --background --factory-startup --python tests/blender_e2e_test.py
-```
+- 프로시저럴 전신 소체: `codex_basemesh_fountain/05_full_body_quads/`에서 `blender -b --factory-startup --python-exit-code 1 -P body.py` 실행 시 `Body.blend`가 바로 생성된다.
+- 오프라인 WebGL Shader 8단계 랩: `antigravity_scraps/shader_lab/index.html`을 브라우저로 더블클릭하면 끝.
 
 ## 라이선스
 
-블렌더 `bpy` API와 직접 연동되는 애드온 코드를 포함하므로 [GNU GPL v3.0 or later](LICENSE) 라이선스를 따른다. 포크해서 수학 코어만 빼 쓰든, 우리 user가 던지고 간 떡밥을 마저 완성하든 자유롭게 쓰시라.
+블렌더 `bpy` API 애드온 및 스크립트를 포함하므로 [GNU GPL v3.0 or later](LICENSE) 라이선스를 따른다. 우리 user는 이미 또 다른 떡밥을 향해 떠났으니, 여기 남은 유산들은 필요한 분이 마음껏 뜯어가시길.

@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shader 基础互动实验室 · 2D/3D 实时学习场</title>
+  <style>
+    :root {
+      --bg: #0d1017;
+      --panel: #141925;
+      --panel-2: #1b2233;
+      --border: #283248;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #7c8cff;
+      --accent-2: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #fb7185;
+      --code-bg: #0b0e14;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      height: 100vh;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(124, 140, 255, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(124, 140, 255, 0.35);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: #232d42;
+      border-color: #3c4b6b;
+    }
+
+    .btn.primary {
+      background: rgba(124, 140, 255, 0.2);
+      border-color: var(--accent);
+      color: #dbe2ff;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0e14;
+      font-weight: 600;
+    }
+
+    /* Main 3-column layout */
+    .main {
+      display: grid;
+      grid-template-columns: 230px minmax(320px, 1.05fr) minmax(340px, 1fr);
+      min-height: 0;
+    }
+
+    /* Left sidebar: lessons */
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sidebar-title {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lesson-list {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lesson-item {
+      text-align: left;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lesson-item:hover {
+      background: var(--panel-2);
+      border-color: var(--border);
+    }
+
+    .lesson-item.active {
+      background: rgba(124, 140, 255, 0.14);
+      border-color: rgba(124, 140, 255, 0.55);
+    }
+
+    .lesson-item .num {
+      font-size: 11px;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lesson-item .title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .lesson-item .sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Middle: Viewport + Controls */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--border);
+      background: #090c12;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .geo-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .viewport-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    #glCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #glCanvas:active { cursor: grabbing; }
+
+    .hud-overlay {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(13, 16, 23, 0.78);
+      border: 1px solid rgba(139, 155, 180, 0.25);
+      color: #cbd5e1;
+    }
+
+    .sliders-panel {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .slider-row label {
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .slider-row .val {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      text-align: right;
+      color: var(--text);
+    }
+
+    .uniform-bar {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    /* Right: Guide + Code Editor */
+    .editor-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--panel);
+    }
+
+    .guide-box {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      max-height: 36%;
+      overflow-y: auto;
+    }
+
+    .guide-box h2 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-box p {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .challenge-card {
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #d8f1ff;
+    }
+
+    .challenge-card strong {
+      color: var(--accent-2);
+    }
+
+    .editor-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .editor-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      background: var(--code-bg);
+    }
+
+    .line-nums {
+      padding: 12px 6px 12px 0;
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #4f5d78;
+      background: #090b10;
+      border-right: 1px solid #1a2233;
+      user-select: none;
+      overflow: hidden;
+      white-space: pre;
+    }
+
+    #codeEditor {
+      width: 100%;
+      height: 100%;
+      resize: none;
+      border: none;
+      outline: none;
+      padding: 12px;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .status-bar {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      min-height: 36px;
+      max-height: 110px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+
+    .status-ok { color: var(--ok); }
+    .status-err { color: var(--err); white-space: pre-wrap; }
+
+    @media (max-width: 1024px) {
+      html, body { overflow: auto; }
+      .app { height: auto; min-height: 100vh; }
+      .main {
+        grid-template-columns: 1fr;
+      }
+      .sidebar { max-height: 220px; border-right: none; border-bottom: 1px solid var(--border); }
+      .stage-col { border-right: none; border-bottom: 1px solid var(--border); }
+      .viewport-wrap { min-height: 300px; }
+      .editor-wrap { min-height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <span>Shader 基础互动实验室</span>
+        <span class="badge">WebGL · 零依赖离线可跑</span>
+      </div>
+      <div class="header-actions">
+        <button id="btnPause" class="btn">暂停时间</button>
+        <button id="btnReset" class="btn">重置本课代码</button>
+        <button id="btnAnswer" class="btn primary">查看挑战参考答案</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- Left: Lessons -->
+      <aside class="sidebar">
+        <div class="sidebar-title">
+          <span>基础课程（8 关）</span>
+          <span id="progressLabel">1 / 8</span>
+        </div>
+        <div id="lessonList" class="lesson-list"></div>
+      </aside>
+
+      <!-- Middle: Live Canvas + Sliders -->
+      <section class="stage-col">
+        <div class="stage-toolbar">
+          <div class="geo-group">
+            <button data-geo="quad" class="btn geo-btn">2D 画布</button>
+            <button data-geo="sphere" class="btn geo-btn">3D 球体</button>
+            <button data-geo="plane3d" class="btn geo-btn">3D 波浪网格</button>
+            <button data-geo="cube" class="btn geo-btn">3D 立方体</button>
+          </div>
+          <span id="camHint" style="font-size:12px;color:var(--muted);">2D 模式：悬停移动鼠标</span>
+        </div>
+
+        <div class="viewport-wrap">
+          <canvas id="glCanvas"></canvas>
+          <div class="hud-overlay">
+            <span id="hudFps" class="hud-pill">60 FPS</span>
+            <span id="hudTime" class="hud-pill">u_time = 0.00</span>
+            <span id="hudMouse" class="hud-pill">u_mouse = (0.50, 0.50)</span>
+          </div>
+        </div>
+
+        <div class="sliders-panel">
+          <div class="slider-row">
+            <label id="lblP1" for="sliderP1">u_p1 参数 1</label>
+            <input id="sliderP1" type="range" min="0" max="1" step="0.01" value="0.5" />
+            <span id="valP1" class="val">0.50</span>
+          </div>
+          <div class="slider-row">
+            <label id="lblP2" for="sliderP2">u_p2 参数 2</label>
+            <input id="sliderP2" type="range" min="0" max="1" step="0.01" value="0.5" />
+            <span id="valP2" class="val">0.50</span>
+          </div>
+          <div class="slider-row">
+            <label id="lblP3" for="sliderP3">u_p3 参数 3</label>
+            <input id="sliderP3" type="range" min="0" max="1" step="0.01" value="0.5" />
+            <span id="valP3" class="val">0.50</span>
+          </div>
+          <div class="uniform-bar">
+            可用变量：<code>u_time</code>（秒）· <code>u_resolution</code> · <code>u_mouse</code>（0~1）· <code>u_p1/u_p2/u_p3</code> · <code>v_uv</code> · <code>v_normal</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Lesson guide + Editor -->
+      <section class="editor-col">
+        <div class="guide-box">
+          <h2 id="guideTitle">第 1 课</h2>
+          <p id="guideDesc"></p>
+          <div id="guideChallenge" class="challenge-card"></div>
+        </div>
+
+        <div class="editor-tabs">
+          <div class="tab-group">
+            <button id="tabFrag" class="btn active">片元着色器 (Fragment)</button>
+            <button id="tabVert" class="btn">顶点着色器 (Vertex)</button>
+          </div>
+          <button id="btnCompile" class="btn primary" title="快捷键 Ctrl + Enter">立即编译 (Ctrl+Enter)</button>
+        </div>
+
+        <div class="editor-wrap">
+          <div id="lineNums" class="line-nums">1</div>
+          <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+
+        <div id="statusBar" class="status-bar status-ok">编译成功 · 准备就绪</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Default Vertex Shader (works seamlessly for both 2D Quad and 3D Meshes)
+    // =========================================================================
+    const DEFAULT_VERT = `attribute vec3 a_position;
+attribute vec3 a_normal;
+attribute vec2 a_uv;
+
+uniform mat4 u_model;
+uniform mat4 u_view;
+uniform mat4 u_proj;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+varying vec2 v_uv;
+varying vec3 v_normal;
+varying vec3 v_pos;
+
+void main() {
+  v_uv = a_uv;
+  v_normal = normalize(mat3(u_model) * a_normal);
+  vec4 worldPos = u_model * vec4(a_position, 1.0);
+  v_pos = worldPos.xyz;
+  gl_Position = u_proj * u_view * worldPos;
+}`;
+
+    // =========================================================================
+    // 2. 8 Structured Beginner Shader Lessons
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 1,
+        tag: "2D 入门",
+        title: "第一个颜色：RGBA 的世界",
+        sub: "gl_FragColor 与 0.0~1.0 范围",
+        geo: "quad",
+        desc: "在 Shader 里，颜色不是 0~255，而是 0.0 到 1.0。片元着色器（Fragment Shader）会为屏幕上的每一个像素同时运行一次，最终把颜色交给 gl_FragColor = vec4(R, G, B, A)。",
+        challenge: "动手挑战：拖动下方 3 个滑块观察颜色变化；然后试着把代码里的 u_p1 改成 0.5 + 0.5 * sin(u_time)，让屏幕自己呼吸变色！",
+        params: [
+          { label: "u_p1 红色 R", min: 0, max: 1, step: 0.01, value: 0.45 },
+          { label: "u_p2 绿色 G", min: 0, max: 1, step: 0.01, value: 0.35 },
+          { label: "u_p3 蓝色 B", min: 0, max: 1, step: 0.01, value: 0.85 }
+        ],
+        vert: DEFAULT_VERT,
+        frag: `precision mediump float;
+
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  // vec3(红, 绿, 蓝)，范围都是 0.0 ~ 1.0
+  vec3 color = vec3(u_p1, u_p2, u_p3);
+
+  // 第 4 个数是透明度 Alpha（1.0 = 不透明）
+  gl_FragColor = vec4(color, 1.0);
+}`,
+        answerFrag: `precision mediump float;
+
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  // 用 sin(u_time) 在 0.0 ~ 1.0 之间循环呼吸
+  float breath = 0.5 + 0.5 * sin(u_time * 2.0);
+  vec3 color = vec3(breath, u_p2, u_p3);
+  gl_FragColor = vec4(color, 1.0);
+}`
+      },
+      {
+        id: 2,
+        tag: "核心概念",
+        title: "认识 UV：每个像素的身份证",
+        sub: "v_uv 从左下 (0,0) 到右上 (1,1)",
+        geo: "quad",
+        desc: "每个像素之所以能画出不同颜色，是因为它知道自己的坐标 v_uv。左下角是 (0, 0)，右上角是 (1, 1)。把 v_uv.x 当红色、v_uv.y 当绿色，就能亲眼看见坐标系长什么样！",
+        challenge: "动手挑战：把 vec3(v_uv.x, v_uv.y, u_p1) 改成只显示水平黑白渐变 vec3(v_uv.x)，再试试用 1.0 - v_uv.x 把渐变反过来！",
+        params: [
+          { label: "u_p1 蓝色底色", min: 0, max: 1, step: 0.01, value: 0.55 },
+          { label: "u_p2 格子密度", min: 1, max: 16, step: 1, value: 1 },
+          { label: "u_p3 网格显示", min: 0, max: 1, step: 0.01, value: 0.0 }
+        ],
+        vert: DEFAULT_VERT,
+        frag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  // fract() 取小数部分：把 u_p2 调大，看看 UV 是怎么被复制成格子的！
+  vec2 uv = fract(v_uv * u_p2);
+
+  // X 越靠右越红，Y 越靠上越绿
+  vec3 color = vec3(uv.x, uv.y, u_p1);
+
+  // 调大 u_p3 可以叠加一条白色坐标边线辅助观察
+  float grid = step(0.96, uv.x) + step(0.96, uv.y);
+  color = mix(color, vec3(1.0), clamp(grid, 0.0, 1.0) * u_p3);
+
+  gl_FragColor = vec4(color, 1.0);
+}`,
+        answerFrag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform float u_p1;
+
+void main() {
+  // 从右往左变亮的水平黑白渐变
+  float gradient = 1.0 - v_uv.x;
+  vec3 color = vec3(gradient);
+  gl_FragColor = vec4(color, 1.0);
+}`
+      },
+      {
+        id: 3,
+        tag: "GPU 思维",
+        title: "用距离画一个圆（SDF 启蒙）",
+        sub: "length(uv) 与 step() 判定",
+        geo: "quad",
+        desc: "在 Shader 里不是“拿笔画圆”，而是问每个像素：你离屏幕中心的距离 d = length(uv) 小于半径吗？小于就涂色，大于就留黑。注意要乘上宽高比 aspect，圆才不会被压扁。",
+        challenge: "动手挑战：把实心圆改成“空心圆环”！提示：距离半径越近越亮，可以判断 abs(d - radius) < 0.03，用 step(abs(d - u_p1), 0.03)。",
+        params: [
+          { label: "u_p1 圆半径", min: 0.05, max: 0.45, step: 0.01, value: 0.28 },
+          { label: "u_p2 跟随鼠标", min: 0, max: 1, step: 1, value: 0 },
+          { label: "u_p3 距离等高线", min: 0, max: 1, step: 0.01, value: 0.0 }
+        ],
+        vert: DEFAULT_VERT,
+        frag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  // 1. 把原点 (0,0) 移到画面中心（或鼠标位置）
+  vec2 center = mix(vec2(0.5), u_mouse, u_p2);
+  vec2 uv = v_uv - center;
+
+  // 2. 修正画布宽高比，让圆是正圆
+  uv.x *= u_resolution.x / u_resolution.y;
+
+  // 3. 算出当前像素到圆心的距离
+  float d = length(uv);
+
+  // 4. step(edge, x)：x >= edge 返回 1，否则 0
+  //    所以我们用 1.0 - step(半径, 距离) 得到圆内部=1
+  float circle = 1.0 - step(u_p1, d);
+
+  vec3 bg = vec3(0.07, 0.09, 0.14) + vec3(d) * u_p3;
+  vec3 col = mix(bg, vec3(0.45, 0.78, 1.0), circle);
+
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        answerFrag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+uniform float u_p1;
+uniform float u_p2;
+
+void main() {
+  vec2 center = mix(vec2(0.5), u_mouse, u_p2);
+  vec2 uv = v_uv - center;
+  uv.x *= u_resolution.x / u_resolution.y;
+
+  float d = length(uv);
+  // 只要到圆周的距离小于 0.025，就点亮！
+  float ring = 1.0 - step(0.025, abs(d - u_p1));
+
+  vec3 col = mix(vec3(0.07, 0.09, 0.14), vec3(0.45, 0.85, 1.0), ring);
+  gl_FragColor = vec4(col, 1.0);
+}`
+      },
+      {
+        id: 4,
+        tag: "质感神器",
+        title: "smoothstep 柔化与 mix 混色",
+        sub: "告别锯齿，做出发光能量球",
+        geo: "quad",
+        desc: "step() 是一刀切，边缘会有锯齿；smoothstep(a, b, x) 则会在 a 到 b 之间画出一条丝滑的 S 形过渡曲线。搭配 mix(颜色A, 颜色B, 比例)，就能做出霓虹光晕和柔美渐变。",
+        challenge: "动手挑战：把 u_p2（边缘柔化）拉大，感受硬边球变成发光星云的过程；试着再加第二个小圆（uv - vec2(0.25, 0.0)），把两个圆的亮度相加看看发光融合！",
+        params: [
+          { label: "u_p1 光球半径", min: 0.05, max: 0.4, step: 0.01, value: 0.22 },
+          { label: "u_p2 边缘柔化", min: 0.005, max: 0.3, step: 0.005, value: 0.12 },
+          { label: "u_p3 色彩偏移", min: 0, max: 1, step: 0.01, value: 0.35 }
+        ],
+        vert: DEFAULT_VERT,
+        frag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform vec2 u_resolution;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  vec2 uv = v_uv - 0.5;
+  uv.x *= u_resolution.x / u_resolution.y;
+
+  float d = length(uv);
+
+  // smoothstep(外边界, 内边界, 距离)：越往里越接近 1.0，过渡极其丝滑
+  float glow = smoothstep(u_p1 + u_p2, u_p1 - u_p2, d);
+
+  vec3 bgCol = vec3(0.05, 0.06, 0.11);
+  vec3 innerCol = mix(vec3(0.35, 0.72, 1.0), vec3(1.0, 0.48, 0.82), v_uv.x + u_p3 - 0.5);
+  vec3 col = mix(bgCol, innerCol, glow);
+
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        answerFrag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform vec2 u_resolution;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+
+void main() {
+  vec2 uv = v_uv - 0.5;
+  uv.x *= u_resolution.x / u_resolution.y;
+
+  // 两个绕着中心公转的发光小球
+  vec2 pA = vec2(cos(u_time), sin(u_time)) * 0.18;
+  vec2 pB = -pA;
+
+  float gA = smoothstep(u_p1 + u_p2, u_p1 - u_p2, length(uv - pA));
+  float gB = smoothstep(u_p1 + u_p2, u_p1 - u_p2, length(uv - pB));
+
+  vec3 col = vec3(0.05, 0.06, 0.11);
+  col += vec3(0.35, 0.75, 1.0) * gA;
+  col += vec3(1.0, 0.45, 0.8) * gB;
+
+  gl_FragColor = vec4(col, 1.0);
+}`
+      },
+      {
+        id: 5,
+        tag: "动态魔法",
+        title: "正弦波与极坐标旋涡（真·波旋！）",
+        sub: "sin() + atan() 打造呼吸水波与螺旋",
+        geo: "quad",
+        desc: "刚刚咱们聊过的正弦波 sin() 加上极坐标角度 angle = atan(uv.y, uv.x)，就能让水波纹旋转起来！把 u_p3（螺旋扭力）从 0 往右拖，看同心水波如何瞬间拧成赛博漩涡。",
+        challenge: "动手挑战：把代码里的 wave * 0.5 + 0.5 改成 0.06 / (abs(wave) + 0.04)，体验一秒把柔和波纹变成高能霓虹激光螺旋！",
+        params: [
+          { label: "u_p1 波纹频率", min: 4, max: 36, step: 1, value: 18 },
+          { label: "u_p2 流动速度", min: 0, max: 8, step: 0.2, value: 3.0 },
+          { label: "u_p3 螺旋扭力", min: 0, max: 8, step: 1, value: 3 }
+        ],
+        vert: DEFAULT_VERT,
+        frag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform vec2 u_resolution;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  vec2 uv = v_uv - 0.5;
+  uv.x *= u_resolution.x / u_resolution.y;
+
+  float d = length(uv);
+  float angle = atan(uv.y, uv.x); // 极坐标角度：-PI ~ +PI
+
+  // 距离 * 频率 + 角度 * 螺旋臂数 - 时间 * 速度
+  float wave = sin(d * u_p1 + angle * u_p3 - u_time * u_p2);
+
+  // 把 -1 ~ +1 映射到 0 ~ 1
+  float light = (wave * 0.5 + 0.5) * smoothstep(0.9, 0.05, d);
+
+  vec3 col = mix(vec3(0.06, 0.08, 0.16), vec3(0.45, 0.82, 1.0), light);
+  col += vec3(0.65, 0.35, 0.95) * (light * light * light);
+
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        answerFrag: `precision mediump float;
+
+varying vec2 v_uv;
+uniform vec2 u_resolution;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  vec2 uv = v_uv - 0.5;
+  uv.x *= u_resolution.x / u_resolution.y;
+
+  float d = length(uv);
+  float angle = atan(uv.y, uv.x);
+  float wave = sin(d * u_p1 * 0.5 + angle * u_p3 - u_time * u_p2);
+
+  // 倒数发光技巧：wave 越接近 0，亮度越高！
+  float neon = 0.08 / (abs(wave) + 0.05);
+  neon *= smoothstep(0.9, 0.05, d);
+
+  vec3 col = vec3(0.05, 0.05, 0.12) + vec3(0.45, 0.65, 1.0) * neon;
+  gl_FragColor = vec4(col, 1.0);
+}`
+      },
+      {
+        id: 6,
+        tag: "进入 3D",
+        title: "3D 世界与法线（Normal）",
+        sub: "鼠标拖拽球体，看见表面朝向",
+        geo: "sphere",
+        desc: "欢迎来到 3D！在画布上按住鼠标左键拖动，可以自由旋转这颗球。3D 模型每个表面点都有一个“法线向量” v_normal，表示它朝向哪里（X=左右，Y=上下，Z=前后）。",
+        challenge: "动手挑战：把法线输出改成 vec3(v_normal.y * 0.5 + 0.5)，看看只有 Y 朝向（头顶最亮、脚底最暗）时是什么效果——这就是最简单的“天光”雏形！",
+        params: [
+          { label: "u_p1 法线映射强度", min: 0, max: 1, step: 0.01, value: 1.0 },
+          { label: "u_p2 条纹装饰", min: 0, max: 1, step: 0.01, value: 0.0 },
+          { label: "u_p3 边缘高光", min: 0, max: 1, step: 0.01, value: 0.25 }
+        ],
+        vert: DEFAULT_VERT,
+        frag: `precision mediump float;
+
+varying vec3 v_normal;
+varying vec2 v_uv;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  vec3 N = normalize(v_normal);
+
+  // 法线范围是 -1 ~ +1，映射成 0 ~ 1 就能直接当 RGB 颜色看！
+  vec3 normalColor = N * 0.5 + 0.5;
+  vec3 col = mix(vec3(0.5), normalColor, u_p1);
+
+  // 试试把 u_p2 拉大，观察球体的 UV 经纬线
+  float stripe = step(0.5, fract(v_uv.y * 12.0));
+  col = mix(col, col * (0.6 + 0.4 * stripe), u_p2);
+
+  // 简单的菲涅尔边缘光（正对着屏幕 Z 越接近 0，边缘越亮）
+  float rimBase = clamp(1.0 - max(N.z, 0.0), 0.0, 1.0);
+  float rim = rimBase * rimBase * rimBase;
+  col += vec3(0.6, 0.85, 1.0) * rim * u_p3;
+
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        answerFrag: `precision mediump float;
+
+varying vec3 v_normal;
+
+void main() {
+  vec3 N = normalize(v_normal);
+  // N.y = +1 在头顶，-1 在底部
+  float sky = N.y * 0.5 + 0.5;
+  vec3 col = mix(vec3(0.15, 0.18, 0.28), vec3(0.65, 0.85, 1.0), sky);
+  gl_FragColor = vec4(col, 1.0);
+}`
+      },
+      {
+        id: 7,
+        tag: "光影灵魂",
+        title: "点积光照与二次元卡通渲染",
+        sub: "dot(N, L) 一行代码解锁 Toon 阴影",
+        geo: "sphere",
+        desc: "3D 光照的核心只需要记住一个公式：diff = dot(N, L)。它算的是“表面朝向 N 和光线方向 L 有多对齐”。只要拿 smoothstep 给 diff 切一刀硬边，真实球体瞬间变成二次元赛璐璐（Toon）质感！",
+        challenge: "动手挑战：把 u_p2（卡通化程度）从 0 拖到 1 观察变化；再把主光方向 L 里的角度加上 u_time，让太阳绕着球体公转！",
+        params: [
+          { label: "u_p1 光源角度", min: 0, max: 6.28, step: 0.05, value: 0.8 },
+          { label: "u_p2 二次元卡通化", min: 0, max: 1, step: 0.01, value: 0.85 },
+          { label: "u_p3 边缘光强度", min: 0, max: 1.5, step: 0.05, value: 0.65 }
+        ],
+        vert: DEFAULT_VERT,
+        frag: `precision mediump float;
+
+varying vec3 v_normal;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  vec3 N = normalize(v_normal);
+
+  // 光源方向 L（可由 u_p1 旋转）
+  vec3 L = normalize(vec3(cos(u_p1), 0.6, sin(u_p1)));
+
+  // 1. 经典漫反射：dot(N, L) 衡量受光程度
+  float ndl = max(dot(N, L), 0.0);
+
+  // 2. 二次元卡通阴影：在 0.35 附近切出利落的明暗交界线
+  float toon = smoothstep(0.32, 0.36, ndl);
+
+  // 用 u_p2 在“写实软阴影”和“二次元硬阴影”之间自由切换！
+  float lightFactor = mix(ndl, toon, u_p2);
+
+  vec3 shadowCol = vec3(0.24, 0.22, 0.45); // 蓝紫色暗部（二次元秘诀：暗部偏冷！）
+  vec3 litCol    = vec3(0.98, 0.78, 0.86); // 暖粉色亮部
+  vec3 col = mix(shadowCol, litCol, lightFactor);
+
+  // 3. 加上一点高光点（Blinn-Phong 半程向量）
+  vec3 V = vec3(0.0, 0.0, 1.0);
+  vec3 H = normalize(L + V);
+  float spec = smoothstep(0.93, 0.95, max(dot(N, H), 0.0));
+  col += vec3(1.0, 0.96, 0.9) * spec * 0.45;
+
+  // 4. 轮廓边缘光
+  float rim = smoothstep(0.55, 0.85, 1.0 - max(dot(N, V), 0.0));
+  col += vec3(0.55, 0.82, 1.0) * rim * u_p3;
+
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        answerFrag: `precision mediump float;
+
+varying vec3 v_normal;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+void main() {
+  vec3 N = normalize(v_normal);
+  float angle = u_p1 + u_time; // 太阳自动公转！
+  vec3 L = normalize(vec3(cos(angle), 0.55, sin(angle)));
+
+  float ndl = max(dot(N, L), 0.0);
+  // 三阶赛璐璐阴影：暗部 + 中间灰 + 亮部
+  float toon = smoothstep(0.25, 0.28, ndl) * 0.5 + smoothstep(0.65, 0.68, ndl) * 0.5;
+  float lightFactor = mix(ndl, toon, u_p2);
+
+  vec3 col = mix(vec3(0.22, 0.20, 0.45), vec3(1.0, 0.82, 0.88), lightFactor);
+  gl_FragColor = vec4(col, 1.0);
+}`
+      },
+      {
+        id: 8,
+        tag: "顶点变形",
+        title: "顶点着色器：让 3D 海面动起来",
+        sub: "点开上方“顶点着色器”标签改形状！",
+        geo: "plane3d",
+        desc: "前面 7 课都在改“颜色”（Fragment Shader）。这一课切到上方【顶点着色器 (Vertex)】标签：我们在 GPU 里直接用正弦波抬高每个顶点的 Y 坐标，让一块平地变成实时翻涌的 3D 星光海浪！",
+        challenge: "动手挑战：点上方切换到【顶点着色器 (Vertex)】，试着把 pos.y 的公式再叠加一层 cos(pos.z * u_p2 + u_time * 2.0)，让单向海浪变成纵横交错的真实水面！",
+        params: [
+          { label: "u_p1 波浪高度", min: 0, max: 0.6, step: 0.01, value: 0.24 },
+          { label: "u_p2 波浪密度", min: 1, max: 12, step: 0.5, value: 4.5 },
+          { label: "u_p3 速度", min: 0, max: 5, step: 0.1, value: 2.0 }
+        ],
+        vert: `attribute vec3 a_position;
+attribute vec3 a_normal;
+attribute vec2 a_uv;
+
+uniform mat4 u_model;
+uniform mat4 u_view;
+uniform mat4 u_proj;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+varying vec2 v_uv;
+varying vec3 v_normal;
+varying vec3 v_pos;
+varying float v_height;
+
+void main() {
+  vec3 pos = a_position;
+
+  // 用正弦波直接抬高 3D 顶点的高度！
+  float wave = sin(pos.x * u_p2 + u_time * u_p3) * u_p1;
+  pos.y += wave;
+
+  v_uv = a_uv;
+  v_height = wave;
+  v_normal = normalize(mat3(u_model) * a_normal);
+  vec4 worldPos = u_model * vec4(pos, 1.0);
+  v_pos = worldPos.xyz;
+  gl_Position = u_proj * u_view * worldPos;
+}`,
+        frag: `precision mediump float;
+
+varying vec2 v_uv;
+varying float v_height;
+uniform float u_p1;
+
+void main() {
+  // 根据顶点传过来的高度 v_height 给波峰和波谷上不同颜色
+  float h = clamp(v_height / max(u_p1, 0.001) * 0.5 + 0.5, 0.0, 1.0);
+
+  vec3 deepSea = vec3(0.06, 0.14, 0.34);
+  vec3 crest   = vec3(0.45, 0.88, 1.00);
+  vec3 col = mix(deepSea, crest, h);
+
+  // 细网格线让 3D 起伏更直观
+  vec2 grid = abs(fract(v_uv * 24.0 - 0.5) - 0.5) / 0.04;
+  float line = 1.0 - min(min(grid.x, grid.y), 1.0);
+  col += vec3(0.25, 0.4, 0.65) * line * 0.35;
+
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        answerVert: `attribute vec3 a_position;
+attribute vec3 a_normal;
+attribute vec2 a_uv;
+
+uniform mat4 u_model;
+uniform mat4 u_view;
+uniform mat4 u_proj;
+uniform float u_time;
+uniform float u_p1;
+uniform float u_p2;
+uniform float u_p3;
+
+varying vec2 v_uv;
+varying vec3 v_normal;
+varying vec3 v_pos;
+varying float v_height;
+
+void main() {
+  vec3 pos = a_position;
+
+  // X 方向和 Z 方向两层波浪叠加，立体感立刻翻倍！
+  float w1 = sin(pos.x * u_p2 + u_time * u_p3);
+  float w2 = cos(pos.z * u_p2 * 0.85 - u_time * u_p3 * 1.15);
+  float wave = (w1 + w2) * 0.5 * u_p1;
+  pos.y += wave;
+
+  v_uv = a_uv;
+  v_height = wave;
+  v_normal = normalize(mat3(u_model) * a_normal);
+  vec4 worldPos = u_model * vec4(pos, 1.0);
+  v_pos = worldPos.xyz;
+  gl_Position = u_proj * u_view * worldPos;
+}`,
+        answerFrag: null
+      }
+    ];
+
+    // =========================================================================
+    // 3. Minimal Matrix & Geometry Builders (Zero Dependencies)
+    // =========================================================================
+    function mat4Identity() {
+      return new Float32Array([
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1
+      ]);
+    }
+
+    function mat4Perspective(fovRad, aspect, near, far) {
+      const f = 1.0 / Math.tan(fovRad / 2);
+      const nf = 1 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * nf, -1,
+        0, 0, 2 * far * near * nf, 0
+      ]);
+    }
+
+    function mat4LookAt(eye, target, up) {
+      let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+      let zlen = Math.hypot(zx, zy, zz) || 1;
+      zx /= zlen; zy /= zlen; zz /= zlen;
+
+      let xx = up[1] * zz - up[2] * zy;
+      let xy = up[2] * zx - up[0] * zz;
+      let xz = up[0] * zy - up[1] * zx;
+      let xlen = Math.hypot(xx, xy, xz) || 1;
+      xx /= xlen; xy /= xlen; xz /= xlen;
+
+      let yx = zy * xz - zz * xy;
+      let yy = zz * xx - zx * xz;
+      let yz = zx * xy - zy * xx;
+
+      return new Float32Array([
+        xx, yx, zx, 0,
+        xy, yy, zy, 0,
+        xz, yz, zz, 0,
+        -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+        -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+        -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+        1
+      ]);
+    }
+
+    function mat4RotateXY(rx, ry) {
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      // R = Ry * Rx
+      return new Float32Array([
+        cy, sx * sy, -cx * sy, 0,
+        0, cx, sx, 0,
+        sy, -sx * cy, cx * cy, 0,
+        0, 0, 0, 1
+      ]);
+    }
+
+    function createQuadGeometry() {
+      return {
+        positions: new Float32Array([-1, -1, 0,  1, -1, 0,  1, 1, 0,  -1, 1, 0]),
+        normals:   new Float32Array([0, 0, 1,   0, 0, 1,   0, 0, 1,   0, 0, 1]),
+        uvs:       new Float32Array([0, 0,      1, 0,      1, 1,      0, 1]),
+        indices:   new Uint16Array([0, 1, 2, 0, 2, 3])
+      };
+    }
+
+    function createSphereGeometry(latBands = 48, lonBands = 48, radius = 1.05) {
+      const positions = [], normals = [], uvs = [], indices = [];
+      for (let lat = 0; lat <= latBands; lat++) {
+        const theta = (lat * Math.PI) / latBands;
+        const sinT = Math.sin(theta), cosT = Math.cos(theta);
+        for (let lon = 0; lon <= lonBands; lon++) {
+          const phi = (lon * 2 * Math.PI) / lonBands;
+          const x = Math.cos(phi) * sinT;
+          const y = cosT;
+          const z = Math.sin(phi) * sinT;
+          positions.push(radius * x, radius * y, radius * z);
+          normals.push(x, y, z);
+          uvs.push(lon / lonBands, 1 - lat / latBands);
+        }
+      }
+      for (let lat = 0; lat < latBands; lat++) {
+        for (let lon = 0; lon < lonBands; lon++) {
+          const first = lat * (lonBands + 1) + lon;
+          const second = first + lonBands + 1;
+          indices.push(first, second, first + 1, second, second + 1, first + 1);
+        }
+      }
+      return {
+        positions: new Float32Array(positions),
+        normals: new Float32Array(normals),
+        uvs: new Float32Array(uvs),
+        indices: new Uint16Array(indices)
+      };
+    }
+
+    function createPlane3DGeometry(seg = 56, size = 2.6) {
+      const positions = [], normals = [], uvs = [], indices = [];
+      for (let iz = 0; iz <= seg; iz++) {
+        const v = iz / seg;
+        const z = (v - 0.5) * size;
+        for (let ix = 0; ix <= seg; ix++) {
+          const u = ix / seg;
+          const x = (u - 0.5) * size;
+          positions.push(x, 0, z);
+          normals.push(0, 1, 0);
+          uvs.push(u, v);
+        }
+      }
+      for (let iz = 0; iz < seg; iz++) {
+        for (let ix = 0; ix < seg; ix++) {
+          const a = iz * (seg + 1) + ix;
+          const b = a + 1;
+          const c = a + (seg + 1);
+          const d = c + 1;
+          indices.push(a, c, b, b, c, d);
+        }
+      }
+      return {
+        positions: new Float32Array(positions),
+        normals: new Float32Array(normals),
+        uvs: new Float32Array(uvs),
+        indices: new Uint16Array(indices)
+      };
+    }
+
+    function createCubeGeometry(s = 0.85) {
+      const faces = [
+        { n: [0, 0, 1],  v: [[-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s]] },
+        { n: [0, 0, -1], v: [[s,-s,-s],[-s,-s,-s],[-s,s,-s],[s,s,-s]] },
+        { n: [0, 1, 0],  v: [[-s,s,s],[s,s,s],[s,s,-s],[-s,s,-s]] },
+        { n: [0, -1, 0], v: [[-s,-s,-s],[s,-s,-s],[s,-s,s],[-s,-s,s]] },
+        { n: [1, 0, 0],  v: [[s,-s,s],[s,-s,-s],[s,s,-s],[s,s,s]] },
+        { n: [-1, 0, 0], v: [[-s,-s,-s],[-s,-s,s],[-s,s,s],[-s,s,-s]] }
+      ];
+      const positions = [], normals = [], uvs = [], indices = [];
+      faces.forEach((f, i) => {
+        const base = i * 4;
+        f.v.forEach((p) => { positions.push(...p); normals.push(...f.n); });
+        uvs.push(0, 0, 1, 0, 1, 1, 0, 1);
+        indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      });
+      return {
+        positions: new Float32Array(positions),
+        normals: new Float32Array(normals),
+        uvs: new Float32Array(uvs),
+        indices: new Uint16Array(indices)
+      };
+    }
+
+    // =========================================================================
+    // 4. WebGL Engine & Interactive UI State
+    // =========================================================================
+    const canvas = document.getElementById('glCanvas');
+    const gl = canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: false });
+
+    const statusBar = document.getElementById('statusBar');
+    const codeEditor = document.getElementById('codeEditor');
+    const lineNums = document.getElementById('lineNums');
+    const lessonList = document.getElementById('lessonList');
+    const progressLabel = document.getElementById('progressLabel');
+    const guideTitle = document.getElementById('guideTitle');
+    const guideDesc = document.getElementById('guideDesc');
+    const guideChallenge = document.getElementById('guideChallenge');
+    const tabFrag = document.getElementById('tabFrag');
+    const tabVert = document.getElementById('tabVert');
+    const btnCompile = document.getElementById('btnCompile');
+    const btnReset = document.getElementById('btnReset');
+    const btnAnswer = document.getElementById('btnAnswer');
+    const btnPause = document.getElementById('btnPause');
+    const camHint = document.getElementById('camHint');
+    const hudFps = document.getElementById('hudFps');
+    const hudTime = document.getElementById('hudTime');
+    const hudMouse = document.getElementById('hudMouse');
+    const geoBtns = Array.from(document.querySelectorAll('.geo-btn'));
+
+    const sliders = [
+      { input: document.getElementById('sliderP1'), label: document.getElementById('lblP1'), val: document.getElementById('valP1') },
+      { input: document.getElementById('sliderP2'), label: document.getElementById('lblP2'), val: document.getElementById('valP2') },
+      { input: document.getElementById('sliderP3'), label: document.getElementById('lblP3'), val: document.getElementById('valP3') }
+    ];
+
+    if (!gl) {
+      statusBar.className = 'status-bar status-err';
+      statusBar.textContent = '当前浏览器未开启 WebGL，请使用最新版 Chrome / Edge / Firefox 打开本页面。';
+      throw new Error('WebGL unavailable');
+    }
+
+    function uploadMesh(geo) {
+      const posBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, geo.positions, gl.STATIC_DRAW);
+
+      const normBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, geo.normals, gl.STATIC_DRAW);
+
+      const uvBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, geo.uvs, gl.STATIC_DRAW);
+
+      const idxBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geo.indices, gl.STATIC_DRAW);
+
+      return { posBuf, normBuf, uvBuf, idxBuf, count: geo.indices.length };
+    }
+
+    const meshes = {
+      quad: uploadMesh(createQuadGeometry()),
+      sphere: uploadMesh(createSphereGeometry()),
+      plane3d: uploadMesh(createPlane3DGeometry()),
+      cube: uploadMesh(createCubeGeometry())
+    };
+
+    let currentLessonIdx = 0;
+    let activeTab = 'frag'; // 'frag' | 'vert'
+    let currentGeo = 'quad';
+    let vertSource = LESSONS[0].vert;
+    let fragSource = LESSONS[0].frag;
+    let program = null;
+    let uniforms = {};
+    let attribs = {};
+
+    let paused = false;
+    let elapsedTime = 0;
+    let lastFrameTime = performance.now();
+    let fpsFrames = 0;
+    let fpsLast = performance.now();
+
+    let mouseUV = [0.5, 0.5];
+    let camRotX = 0.45;
+    let camRotY = -0.35;
+    let camDist = 3.1;
+    let dragging = false;
+    let lastDrag = [0, 0];
+
+    function translateGlslError(raw) {
+      let tip = '';
+      if (/cannot convert|wrong operand types|type mismatch/i.test(raw)) {
+        tip = '\n💡 新手常见坑：GLSL 里整数 1 和小数 1.0 不能混算，把数字改成带小数点（如 1.0）试试！';
+      } else if (/syntax error/i.test(raw)) {
+        tip = '\n💡 新手常见坑：检查一下行尾是不是漏了分号 `;`，或者括号没配对。';
+      } else if (/undeclared identifier/i.test(raw)) {
+        tip = '\n💡 提示：变量名可能拼写错了，或者忘了在顶部声明 uniform / varying。';
+      }
+      return raw.trim() + tip;
+    }
+
+    function compileShader(type, source) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, source);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        const log = gl.getShaderInfoLog(sh) || 'Unknown shader compile error';
+        gl.deleteShader(sh);
+        throw new Error(log);
+      }
+      return sh;
+    }
+
+    function rebuildProgram() {
+      try {
+        const vs = compileShader(gl.VERTEX_SHADER, vertSource);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fragSource);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          const log = gl.getProgramInfoLog(prog) || 'Program link failed';
+          gl.deleteProgram(prog);
+          throw new Error(log);
+        }
+        if (program) gl.deleteProgram(program);
+        program = prog;
+        gl.useProgram(program);
+
+        attribs = {
+          position: gl.getAttribLocation(program, 'a_position'),
+          normal: gl.getAttribLocation(program, 'a_normal'),
+          uv: gl.getAttribLocation(program, 'a_uv')
+        };
+
+        uniforms = {
+          model: gl.getUniformLocation(program, 'u_model'),
+          view: gl.getUniformLocation(program, 'u_view'),
+          proj: gl.getUniformLocation(program, 'u_proj'),
+          time: gl.getUniformLocation(program, 'u_time'),
+          resolution: gl.getUniformLocation(program, 'u_resolution'),
+          mouse: gl.getUniformLocation(program, 'u_mouse'),
+          p1: gl.getUniformLocation(program, 'u_p1'),
+          p2: gl.getUniformLocation(program, 'u_p2'),
+          p3: gl.getUniformLocation(program, 'u_p3')
+        };
+
+        statusBar.className = 'status-bar status-ok';
+        statusBar.textContent = '✓ 编译通过 · 画面已实时更新';
+      } catch (err) {
+        statusBar.className = 'status-bar status-err';
+        statusBar.textContent = '✗ 编译出错：\n' + translateGlslError(err.message);
+      }
+    }
+
+    function updateLineNumbers() {
+      const count = codeEditor.value.split('\n').length;
+      let lines = '';
+      for (let i = 1; i <= count; i++) lines += i + '\n';
+      lineNums.textContent = lines;
+      lineNums.scrollTop = codeEditor.scrollTop;
+    }
+
+    function setGeo(geo) {
+      currentGeo = geo;
+      geoBtns.forEach((b) => b.classList.toggle('active', b.dataset.geo === geo));
+      if (geo === 'quad') {
+        camHint.textContent = '2D 模式：移动鼠标控制 u_mouse';
+      } else {
+        camHint.textContent = '3D 模式：左键拖拽旋转 · 滚轮缩放';
+        if (geo === 'plane3d') {
+          camRotX = 0.62; camRotY = -0.5; camDist = 3.2;
+        } else {
+          camRotX = 0.25; camRotY = 0.0; camDist = 3.0;
+        }
+      }
+    }
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      tabFrag.classList.toggle('active', tab === 'frag');
+      tabVert.classList.toggle('active', tab === 'vert');
+      codeEditor.value = tab === 'frag' ? fragSource : vertSource;
+      updateLineNumbers();
+    }
+
+    function loadLesson(idx) {
+      currentLessonIdx = idx;
+      const lesson = LESSONS[idx];
+      progressLabel.textContent = `${idx + 1} / ${LESSONS.length}`;
+      guideTitle.textContent = `第 ${lesson.id} 课 · ${lesson.title}`;
+      guideDesc.textContent = lesson.desc;
+      guideChallenge.innerHTML = `<strong>${lesson.challenge.split('：')[0]}：</strong>${lesson.challenge.split('：').slice(1).join('：')}`;
+
+      lesson.params.forEach((p, i) => {
+        sliders[i].label.textContent = p.label;
+        sliders[i].input.min = p.min;
+        sliders[i].input.max = p.max;
+        sliders[i].input.step = p.step;
+        sliders[i].input.value = p.value;
+        sliders[i].val.textContent = Number(p.value).toFixed(2);
+      });
+
+      vertSource = lesson.vert;
+      fragSource = lesson.frag;
+      setGeo(lesson.geo);
+      setActiveTab(lesson.id === 8 ? 'vert' : 'frag');
+
+      Array.from(lessonList.children).forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+
+      rebuildProgram();
+    }
+
+    // Build sidebar lesson buttons
+    LESSONS.forEach((l, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'lesson-item';
+      btn.innerHTML = `
+        <div class="num"><span>第 ${l.id} 课</span><span>${l.tag}</span></div>
+        <div class="title">${l.title}</div>
+        <div class="sub">${l.sub}</div>
+      `;
+      btn.addEventListener('click', () => loadLesson(i));
+      lessonList.appendChild(btn);
+    });
+
+    // Events
+    geoBtns.forEach((btn) => btn.addEventListener('click', () => setGeo(btn.dataset.geo)));
+    tabFrag.addEventListener('click', () => setActiveTab('frag'));
+    tabVert.addEventListener('click', () => setActiveTab('vert'));
+
+    sliders.forEach((s) => {
+      s.input.addEventListener('input', () => {
+        s.val.textContent = Number(s.input.value).toFixed(2);
+      });
+    });
+
+    let compileTimer = null;
+    codeEditor.addEventListener('input', () => {
+      if (activeTab === 'frag') fragSource = codeEditor.value;
+      else vertSource = codeEditor.value;
+      updateLineNumbers();
+      clearTimeout(compileTimer);
+      compileTimer = setTimeout(rebuildProgram, 320);
+    });
+
+    codeEditor.addEventListener('scroll', () => {
+      lineNums.scrollTop = codeEditor.scrollTop;
+    });
+
+    codeEditor.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        rebuildProgram();
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = codeEditor.selectionStart;
+        const end = codeEditor.selectionEnd;
+        codeEditor.value = codeEditor.value.substring(0, start) + '  ' + codeEditor.value.substring(end);
+        codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+        if (activeTab === 'frag') fragSource = codeEditor.value;
+        else vertSource = codeEditor.value;
+        updateLineNumbers();
+      }
+    });
+
+    btnCompile.addEventListener('click', rebuildProgram);
+    btnReset.addEventListener('click', () => loadLesson(currentLessonIdx));
+    btnPause.addEventListener('click', () => {
+      paused = !paused;
+      btnPause.textContent = paused ? '继续时间' : '暂停时间';
+      btnPause.classList.toggle('active', paused);
+    });
+
+    btnAnswer.addEventListener('click', () => {
+      const lesson = LESSONS[currentLessonIdx];
+      if (lesson.answerVert) {
+        vertSource = lesson.answerVert;
+        setActiveTab('vert');
+      }
+      if (lesson.answerFrag) {
+        fragSource = lesson.answerFrag;
+        setActiveTab('frag');
+      }
+      rebuildProgram();
+    });
+
+    // Canvas mouse/orbit interactions
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastDrag = [e.clientX, e.clientY];
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouseUV[0] = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      mouseUV[1] = Math.min(1, Math.max(0, 1 - (e.clientY - rect.top) / rect.height));
+      hudMouse.textContent = `u_mouse = (${mouseUV[0].toFixed(2)}, ${mouseUV[1].toFixed(2)})`;
+
+      if (dragging && currentGeo !== 'quad') {
+        const dx = e.clientX - lastDrag[0];
+        const dy = e.clientY - lastDrag[1];
+        camRotY += dx * 0.008;
+        camRotX = Math.max(-1.45, Math.min(1.45, camRotX + dy * 0.008));
+        lastDrag = [e.clientX, e.clientY];
+      }
+    });
+
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('wheel', (e) => {
+      if (currentGeo === 'quad') return;
+      e.preventDefault();
+      camDist = Math.max(1.6, Math.min(6.5, camDist + e.deltaY * 0.002));
+    }, { passive: false });
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(rect.width * dpr));
+      const h = Math.max(1, Math.floor(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    }
+
+    function render(now) {
+      resize();
+      const dt = (now - lastFrameTime) * 0.001;
+      lastFrameTime = now;
+      if (!paused) elapsedTime += dt;
+
+      fpsFrames++;
+      if (now - fpsLast >= 500) {
+        const fps = Math.round((fpsFrames * 1000) / (now - fpsLast));
+        hudFps.textContent = `${fps} FPS`;
+        fpsFrames = 0;
+        fpsLast = now;
+      }
+      hudTime.textContent = `u_time = ${elapsedTime.toFixed(2)}`;
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0.04, 0.05, 0.09, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      if (program) {
+        gl.useProgram(program);
+        const mesh = meshes[currentGeo];
+
+        if (currentGeo === 'quad') {
+          gl.disable(gl.DEPTH_TEST);
+          const id = mat4Identity();
+          if (uniforms.model) gl.uniformMatrix4fv(uniforms.model, false, id);
+          if (uniforms.view) gl.uniformMatrix4fv(uniforms.view, false, id);
+          if (uniforms.proj) gl.uniformMatrix4fv(uniforms.proj, false, id);
+        } else {
+          gl.enable(gl.DEPTH_TEST);
+          const model = mat4RotateXY(camRotX, camRotY);
+          const view = mat4LookAt([0, 0, camDist], [0, 0, 0], [0, 1, 0]);
+          const proj = mat4Perspective(Math.PI / 4, canvas.width / Math.max(1, canvas.height), 0.1, 50.0);
+          if (uniforms.model) gl.uniformMatrix4fv(uniforms.model, false, model);
+          if (uniforms.view) gl.uniformMatrix4fv(uniforms.view, false, view);
+          if (uniforms.proj) gl.uniformMatrix4fv(uniforms.proj, false, proj);
+        }
+
+        if (uniforms.time) gl.uniform1f(uniforms.time, elapsedTime);
+        if (uniforms.resolution) gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+        if (uniforms.mouse) gl.uniform2f(uniforms.mouse, mouseUV[0], mouseUV[1]);
+        if (uniforms.p1) gl.uniform1f(uniforms.p1, Number(sliders[0].input.value));
+        if (uniforms.p2) gl.uniform1f(uniforms.p2, Number(sliders[1].input.value));
+        if (uniforms.p3) gl.uniform1f(uniforms.p3, Number(sliders[2].input.value));
+
+        const maxAttribs = gl.getParameter(gl.MAX_VERTEX_ATTRIBS);
+        for (let i = 0; i < Math.min(maxAttribs, 8); i++) {
+          gl.disableVertexAttribArray(i);
+        }
+        if (attribs.position >= 0) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, mesh.posBuf);
+          gl.enableVertexAttribArray(attribs.position);
+          gl.vertexAttribPointer(attribs.position, 3, gl.FLOAT, false, 0, 0);
+        }
+        if (attribs.normal >= 0) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normBuf);
+          gl.enableVertexAttribArray(attribs.normal);
+          gl.vertexAttribPointer(attribs.normal, 3, gl.FLOAT, false, 0, 0);
+        }
+        if (attribs.uv >= 0) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, mesh.uvBuf);
+          gl.enableVertexAttribArray(attribs.uv);
+          gl.vertexAttribPointer(attribs.uv, 2, gl.FLOAT, false, 0, 0);
+        }
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idxBuf);
+        gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    // Boot
+    loadLesson(0);
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

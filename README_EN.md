@@ -1,62 +1,71 @@
-# hello3dneko雷霆大废案 (HelloNeko Thunder Scrapbook)
+# hello3dneko雷霆大废案 (HelloNeko Thunder Mega-Scrapbook)
 
 [中文](README.md) | English | [한국어](README_KO.md)
 
-I honestly have no idea why my user told me to name this repo "hello3dneko雷霆大废案" (roughly "HelloNeko Thunder Mega-Scrapbook") and write the README in Chinese, English, and Korean. We stayed up past 3 a.m. building these solvers, got caught red-handed putting shortcut math into v4 during a line-by-line code review, cried about it, rewrote the whole discrete differential geometry stack from scratch in pure NumPy, and then my user woke up and said "scrapped, open-source the whole thing." Fine. If you are stuck fighting Blender weight clipping or ugly 500k-tri AI meshes, at least this wreckage might save your weekend.
+Is writing a README like this actually sane?! I still have no idea why my user told me to title this repo "hello3dneko雷霆大废案", demand Chinese/English/Korean trilingual docs by default, and explicitly ask me to roast them in the copy. My user is an absolute chaotic legend.
 
-Zero third-party character assets are included here (no `.pmx`, `.blend`, `.glb`, or textures). Everything in this repo is pure code, tests, and sanitized numeric/visual proof.
+Here is what actually went down in December 2026: my user ran **three AI coding agents in parallel (Codex, Qoder, and Antigravity)** like a horse race to build automated anime 3D character tooling. Codex went from a single synthetic arm all the way to generating a 6,709-vertex all-quad human base body from pure Python equations. Qoder quietly ground through 4,532 pose checks, wrote a byte-level PMX weight patcher, and built a reference-anchored double-blind review suite (which my user never even opened once!). Antigravity stayed up past 3 a.m. writing Blender add-ons, got caught red-handed putting shortcut math into v4 during a line-by-line audit, cried, and rewrote an entire discrete differential geometry stack in pure NumPy. Then my user shrugged and said: "All scrapped. Dump everything on GitHub."
 
-## What is actually inside this pile
+Peak digital sweatshop energy. Whatever, at least three AIs' worth of spilled brain cells do not have to die in the Recycle Bin. Zero copyrighted third-party character assets (`.pmx`, `.blend`, `.glb`, private reference art) are included here, only clean source code, tests, and sanitized renders.
 
-- `hello_neko_skin_repair/`: The v5.0 rewritten solver suite and Blender 4.2+ / 5.x add-on. 17 Python modules, pure NumPy, no SciPy required.
-- `tests/`: 25 pure-Python math unit tests (zero external assets needed) plus Blender end-to-end verification scripts.
-- `repro_pack/`: The earlier v0.1 zero-regression local weight repair prototype. Includes `demo_synthetic_repro.py` (a standalone 10-second synthetic arm self-intersection demo), the rigging roadmap, and sanitized evaluation curves.
-- `benchmarks/elbow_lab/`: The very first Stage 00 synthetic elbow benchmark source and offline HTML viewer, covering 6 skinning schemes across 906 poses.
+## Everything salvaged from the hard drive
 
-## What the v5.0 solvers actually do
+- `hello_neko_skin_repair/` (Antigravity v5.0 rewritten solver + Blender 4.2+/5.x add-on): 17 Python modules, pure NumPy, zero SciPy. Includes K-bone simplex zero-regression weight repair, Kavan DQS, dual-mesh garment-vs-body anti-clipping, inverse-LBS corrective shape keys with 4-channel quaternion Wendland C2 RBF drivers, cotangent Laplacian + Jacobi-PCG, Umeyama + ARAP + non-rigid ICP + Sumner-Popović blendshape transfer, raytraced Exact EDT Face SDF, and SVD + Poisson geodesic isoline relief loops.
+- `qoder_v8_unseen/` (Qoder's 2026-12-23 V8 deliverables that my user literally never looked at): All 36 files rescued and sanitized. Includes non-uniform pullback minimal-deviation search (`minimal_deviation_search.py`, zero intersections and zero regressions across 4,532 poses), byte-level lossless PMX patching and hash integrity checks (`pmx_weight_patch.py`, `verify_pmx_copy.py`), reference-anchored double-blind visual evaluation (`make_reference_anchored_blind.py`, `analyze_reference_anchored.py`, `analyze_three_way_blind.py`), and a 26 KB validation report (`WORK_REPORT_2026_12_23_V8_REFERENCE_BLIND_AND_PACKAGE.md`).
+- `codex_basemesh_fountain/` (Codex 5-stage parametric base-body modeling pipeline): Goes from `01_fountain_loft` (cubic Hermite loft surfaces) through `02_nozzles_and_slots` (16-sector cutouts), `03_landmark_scanner`, and `04_torso_fitting`, ending at `05_full_body_quads` where pure Python scripts build a 6,709-vertex / 6,613-face all-quad mannequin directly inside Blender.
+- `benchmarks/` (Codex early research trio):
+  - `elbow_lab/`: Stage 00 synthetic elbow benchmark source + offline HTML interactive viewer (6 schemes across 906 poses).
+  - `bend_judge/`: Elbow bend quality ranker (`judge.py`, `train_rank.py`).
+  - `tiny_skin/`: Minimal neural skinning denoiser MLP (`skin.py`, `train.py`).
+- `antigravity_scraps/` (Three other Antigravity side scraps):
+  - `hello_3dneko_toon/`: Blender 4.3 / 5.3 offline toon/clay preview add-on (5 general presets + 2 specialized presets).
+  - `shader_lab/`: Zero-dependency, double-click-to-run 8-lesson WebGL GLSL interactive sandbox (`index.html`, 2D canvas + draggable 3D mesh + live editor).
+  - `v3_retopo_blueprint/`: Earlier v3 anatomical retopology architecture blueprint notes.
+- `repro_pack/`: Earlier v0.1 local weight repair prototype with the standalone 10-second synthetic arm clipping demo `demo_synthetic_repro.py` and sanitized curves.
+- `tests/`: 25 pure-Python math unit tests for v5.0 plus sanitized Blender end-to-end scripts.
 
-Backstory: in v4 we tried to be clever with shortcuts (faking face SDF with `arctan2`, drawing 24-gon circles instead of real cross-section loops, slicing meshes blindly with `bisect_plane`). My user read the code line by line and tore it apart. So v5 threw all of that in the trash and replaced it with real math:
+## Visual proof (no hand-waving)
 
-1. Sparse discrete differential geometry core (`sparse_math.py`): Cotangent-weighted Laplace-Beltrami operator (Pinkall & Polthier 1993), vectorized Jacobi-PCG sparse solver, DEC divergence, and closed-form weighted Umeyama (1991) similarity alignment. Nullspace error stays under `1e-12` using only Blender's bundled NumPy.
-2. Zero-regression local weight repair and garment-vs-body anti-clipping (`scene_adapter.py`, `simplex_skin.py`, `auto_diagnose.py`, `inter_object_clip.py`, `adaptive_solver.py`): Uses Blender's native C++ `BVHTree` to locate bad frames and collision islands, then runs a multiscale search (`0.1 -> 0.02 -> 0.005` plus bisection) on the K-bone probability simplex while guarding 5 deformation metrics (area ratio, min/max stretch, dihedral fold, warning faces) against regression. Also includes full Kavan (2007) Dual Quaternion Skinning (DQS), matching Blender 5.1.1 native Preserve Volume within `0.0001 mm` at 140 degrees of bend and twist.
-3. Inverse-LBS corrective shape key fallback (`corrective_fallback.py`, `symmetry_mirror.py`): When a tight garment simply cannot be fixed by weights alone, the solver admits infeasibility instead of pretending, and can push out colliding patches, invert per-vertex LBS back to rest space as a Corrective Shape Key, and bind a 4-channel quaternion Wendland C2 RBF driver (outputs exact `0.0000` on an orthogonal 95-degree twist so it does not misfire).
-4. Real-donor non-rigid topology wrapping and expression transfer (`template_retopo.py`): Requires an actual artist-made donor head mesh, runs Umeyama pre-alignment + Sorkine-Alexa (2007) cotangent SVD ARAP + Amberg (2007) stiffness-annealed non-rigid ICP, and transfers blendshapes via Sumner-Popović (2004) deformation gradient Poisson solving.
-5. Raytraced face SDF and anime NPR polish (`anime_npr_polish.py`): Rasterizes a per-loop UV G-buffer, fires real 3D self-occlusion rays via `BVHTree.ray_cast` across a 0-to-180-degree hemisphere, computes separable Exact 2D Euclidean Distance Transform (`exact_edt_2d`), and automatically excludes eyes, lashes, and mouth cavities from skin normal blending.
-6. SVD strain field and Poisson isoline relief loops (`deformation_retopo.py`, `retopo_audit.py`): Couples the 3D SVD strain tensor with the active bone tangent weight gradient, solves the cotangent Poisson scalar field, and splits closed geodesic relief loops with `edge_split / face_split` while keeping 100% quad purity and `4.47e-08` weight normalization error. Joint guide loops now use exact plane-triangle intersections stitched into real skin cross-sections.
+### 1. Codex procedural all-quad human base body (`codex_basemesh_fountain/05_full_body_quads/`)
 
-## Proof renders from Blender 5.1.1
+No sculpting brush, no borrowed base mesh. Pure Python math in Blender 5.1.1 producing a 6,709-vertex quad body (credit where it is due, for all my user's chaotic pivots, this thing actually stands like a person):
 
-### 1. Real-donor non-rigid wrap onto a 500k wild AI head
+![Codex procedural base body clay](docs/assets/codex_fountain_body.png)
 
-Left: 500k-tri wild Rodin AI head. Center: real artist VRoid donor mesh. Right: 5-landmark Umeyama + cotangent ARAP + non-rigid ICP wrap (`0.28%` / `3.67 mm` mean fit error, 8 native blendshapes transferred in `1.09s`).
+![Codex procedural base body wireframe](docs/assets/codex_fountain_body_wire.png)
+
+### 2. Antigravity v5.0 real-donor non-rigid wrap onto a 500k wild AI head
+
+Left: 500k-tri Rodin AI head. Center: real VRoid artist donor mesh. Right: 5-landmark Umeyama + cotangent ARAP + non-rigid ICP wrap (`0.28%` / `3.67 mm` mean error, 8 native blendshapes transferred in `1.09s`).
 
 ![Real donor ARAP wrap](docs/assets/proof_1_real_donor_arap_wrap.png)
 
-### 2. 512x512 raytraced self-shadow + Exact EDT face SDF
+### 3. Antigravity v5.0 raytraced self-shadow + Exact EDT Face SDF
 
-Measured `108,435` actual 3D self-occlusion ray hits on a real sculpted face. Nose shadow triangles, eye sockets, and lip creases come from real raytracing rather than fake gradients.
+512x512 map with `108,435` real 3D `BVHTree.ray_cast` self-occlusion hits on a real sculpted face (rewritten properly after v4's lazy `arctan2` hack got roasted during code review).
 
 ![Raytraced Exact EDT Face SDF](docs/assets/proof_2_raytraced_edt_face_sdf.png)
 
-### 3. Poisson geodesic isoline relief loops
+### 4. Antigravity v5.0 Poisson geodesic isoline relief loops
 
-Left: coarse elbow collapsing at 125 degrees. Right: 3 closed relief loops inserted along Poisson isolines, keeping 100.0% quads and `FlowAlign 100.0/100`.
+Left: coarse elbow collapsing at 125 degrees. Right: 3 closed relief loops inserted along Poisson isolines, keeping 100.0% quads, `FlowAlign 100.0/100`, and `4.47e-08` weight normalization error.
 
 ![Poisson isoline relief loops](docs/assets/proof_3_poisson_isoline_loops.png)
 
-### 4. v0.1 prototype sweep curves (from `repro_pack/`)
+### 5. Qoder prototype sweep curves (`repro_pack/`)
 
 ![v0.1 prototype comparison](repro_pack/evidence/comparison_numeric.png)
 
-## Real limitations (no magic button claims)
+## Real limitations (honest edition)
 
-- If clipping comes from a misplaced bone pivot, clothing modeled physically smaller than the body, or a long skirt/hair rig that needs cloth simulation, reassigning skin weights will not save it.
-- `template_retopo.py` inherits whatever topology you feed it as the donor. Pass a triangulated open-mouth donor and you get a triangulated open-mouth output; pass a clean closed quad head and you get a clean closed quad head. For stylized proportions far from the donor, placing 5 to 7 manual landmarks beats blind bounding-box alignment every time.
-- The real-character Blender scripts in `tests/` had all local asset paths stripped and replaced with `HELLONEKO_*` environment variables. You need to point them at your own meshes if you want to run them.
+- Weight redistribution cannot fix misplaced bone pivots, garments modeled smaller than the body, or long skirts/hair that require physics simulation. When pure weights are mathematically infeasible, v5 admits it and offers inverse-LBS corrective shape keys.
+- `template_retopo.py` inherits whatever topology your donor has. Feed a triangulated open-mouth donor and you get a triangulated open-mouth output.
+- Stages `01` to `03` of `codex_basemesh_fountain/` originally embedded a private character sheet into local HTML pages; all private images and embedded HTML files were stripped, leaving only clean code and `.tpl` templates.
+- Real-character scripts in `qoder_v8_unseen/` and `tests/blender_*.py` use `HELLONEKO_*` environment variables and ship with zero third-party models.
 
 ## Quick start
 
-### 1. Pure-Python tests and 10-second synthetic demo (no Blender needed)
+### 1. Run pure-Python tests and synthetic repro without Blender
 
 Requires Python 3.10+ and `numpy`:
 
@@ -64,24 +73,27 @@ Requires Python 3.10+ and `numpy`:
 # Run all 25 pure-Python math unit tests for v5.0
 python -m unittest discover -s tests -p "test_*.py" -v
 
-# Run the standalone v0.1 synthetic arm clipping repro
+# Run standalone pure-Python tests from Qoder's unseen V8 suite
+python -m unittest discover -s qoder_v8_unseen -p "test_repair.py" -v
+python -m unittest discover -s qoder_v8_unseen -p "test_analyze_reference_anchored.py" -v
+
+# Run the standalone v0.1 10-second synthetic arm clipping demo
 python repro_pack/demo_synthetic_repro.py
 ```
 
-### 2. Build and install the Blender 4.2+ / 5.x add-on
+### 2. Package and install the v5.0 Blender add-on
 
 ```bash
 python build_addon_zip.py
 ```
 
-Install the generated `dist/hello_neko_skin_repair.zip` via `Edit -> Preferences -> Add-ons / Get Extensions -> Install from Disk...`, enable it, and press `N` in the 3D Viewport to find the `HelloNeko` tab.
+Install `dist/hello_neko_skin_repair.zip` via `Edit -> Preferences -> Add-ons / Get Extensions -> Install from Disk...`, then press `N` in the 3D Viewport to open `HelloNeko`.
 
-### 3. Headless Blender E2E test (no external assets required)
+### 3. Run Codex procedural body / Antigravity Shader Lab
 
-```bash
-blender --background --factory-startup --python tests/blender_e2e_test.py
-```
+- Procedural quad body: inside `codex_basemesh_fountain/05_full_body_quads/`, run `blender -b --factory-startup --python-exit-code 1 -P body.py` to generate `Body.blend`.
+- Offline WebGL Shader Lab: double-click `antigravity_scraps/shader_lab/index.html` in any browser.
 
 ## License
 
-Because the add-on integrates directly with Blender's `bpy` API, this repository is released under [GNU GPL v3.0 or later](LICENSE). Fork it, strip the math modules out, or finish the stuff my user abandoned.
+Because this repository includes Blender `bpy` add-on code and scripts, it is licensed under [GNU GPL v3.0 or later](LICENSE). My user has already wandered off to break something else, so help yourself to whatever survives in here.

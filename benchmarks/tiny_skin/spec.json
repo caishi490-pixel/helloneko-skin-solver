@@ -1,0 +1,48 @@
+{
+  "length_mm": [
+    300,
+    260
+  ],
+  "pivot_target_mm": [
+    0,
+    0
+  ],
+  "train_deg": [
+    30,
+    60,
+    90,
+    120
+  ],
+  "dev_deg": [
+    40,
+    75,
+    105,
+    115
+  ],
+  "test_deg": [
+    15,
+    45,
+    70,
+    85,
+    100,
+    110,
+    118
+  ],
+  "stress_deg": [
+    135,
+    145
+  ],
+  "wrist_limit_mm": 3,
+  "anchor_limit_mm": 4,
+  "region_mm": 135,
+  "seeds": [
+    9173,
+    4081,
+    5647
+  ],
+  "notes": "弯曲轴 +Z。上臂不动，腕心绕原点转动，离肘关节 125 mm 以外的截面跟随所属刚体。几何代价在肘部 ±135 mm 内计算。 肘心截面法线以两骨角平分线为设计目标。阈值是本实验设定的验收条件。",
+  "section_limit_deg": 8,
+  "section_area_limit": 0.22,
+  "stretch_limit": 0.3,
+  "volume_limit": 0.25
+}

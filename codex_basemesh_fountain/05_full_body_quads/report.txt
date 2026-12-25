@@ -1,0 +1,18 @@
+00:00.282  blend            | Read blend: "./Body.blend"
+00:02.657  render           | Saved: './Body.png'
+00:02.860  render           | Saved: './BodyWire.png'
+LEVEL 0 1 1
+RESULT 6709 6613 0 0 []
+LEVEL 1 1 1
+RESULT 26642 26640 0 0 []
+LEVEL 2 0 0
+RESULT 106562 106560 0 0 []
+LEVEL 2 1 0
+RESULT 106562 106560 0 0 []
+LEVEL 2 0 1
+RESULT 106562 106560 0 0 []
+LEVEL 2 1 1
+RESULT 106562 106560 0 0 []
+Blender 5.1.1 (hash b70da489d7f4 built 2026-04-14 01:37:22)
+
+Blender quit
